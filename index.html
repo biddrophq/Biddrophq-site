@@ -450,13 +450,13 @@ main [id], footer[id] { scroll-margin-top: 80px; }
             <li>The week's top-rated bids</li>
             <li>Due dates, pre-bid meetings and where to get the plans</li>
           </ul>
-          <a class="btn" href="#paid" data-checkout="plus">Subscribe to Plus</a>
+          <a class="btn" href="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-checkout="plus" data-href-monthly="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-href-yearly="https://buy.stripe.com/3cI4gA2lw0kC5jdaJz2oE01">Subscribe to Plus</a>
         </article>
         <article class="plan adv">
           <p class="tier">Pro</p>
           <h3>BidDrop Pro</h3>
-          <div class="price"><b data-monthly="$99" data-yearly="$990">$99</b><span data-monthly="per month" data-yearly="per year">per month</span></div>
-          <p class="per" data-monthly="&nbsp;" data-yearly="Works out to $82.50 a month">&nbsp;</p>
+          <div class="price"><b data-monthly="$49" data-yearly="$490">$49</b><span data-monthly="per month" data-yearly="per year">per month</span></div>
+          <p class="per" data-monthly="&nbsp;" data-yearly="Works out to $40.83 a month">&nbsp;</p>
           <ul>
             <li>Everything in Plus</li>
             <li>White glove service</li>
@@ -465,7 +465,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
             <li>A plain-English summary of each bid's scope and requirements</li>
             <li>Fill-in templates for common bid paperwork</li>
           </ul>
-          <a class="btn" href="#paid" data-checkout="pro">Subscribe to Pro</a>
+          <a class="btn" href="https://buy.stripe.com/4gMdRa2lw2sKbHBaJz2oE02" data-checkout="pro" data-href-monthly="https://buy.stripe.com/4gMdRa2lw2sKbHBaJz2oE02" data-href-yearly="https://buy.stripe.com/9B6eVegcm1oGdPJbND2oE03">Subscribe to Pro</a>
         </article>
       </div>
       <p class="checkout-note" id="checkout-note" role="status"></p>
@@ -533,13 +533,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     function setPeriod(period) {
       m.setAttribute("aria-pressed", period === "monthly"); y.setAttribute("aria-pressed", period === "yearly");
       document.querySelectorAll("#paid [data-monthly]").forEach(function (el) { el.innerHTML = el.getAttribute("data-" + period); });
+      document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = a.getAttribute("data-href-" + period); });
     }
     m.addEventListener("click", function () { setPeriod("monthly"); });
     y.addEventListener("click", function () { setPeriod("yearly"); });
     var note = document.getElementById("checkout-note");
-    document.querySelectorAll("[data-checkout]").forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); note.textContent = "Paid plans open soon. Join the free list above and you'll hear first."; });
-    });
   })();
   ["top", "bottom"].forEach(function (k) {
     var form = document.getElementById("form-" + k);
