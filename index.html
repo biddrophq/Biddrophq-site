@@ -557,6 +557,14 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         .then(function () { btn.disabled = false; });
     });
   });
+  (function () {
+    if (new URLSearchParams(location.search).get("paid") === "1") {
+      var note = document.getElementById("note-top");
+      note.textContent = "Thanks for upgrading! Your paid BidDrop starts with the next Tuesday issue. Watch your inbox for a welcome email, and reply to it with your trade and area so we can match bids to you.";
+      note.style.fontWeight = "700";
+      document.getElementById("signup").scrollIntoView();
+    }
+  })();
 </script>
 
 </body>
