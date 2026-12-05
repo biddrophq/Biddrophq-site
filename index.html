@@ -279,6 +279,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <form class="signup" id="form-top" novalidate>
           <label for="email-top" class="sr" style="position:absolute;left:-9999px">Email address</label>
           <input id="email-top" type="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="btn" type="submit">Get the free list</button>
         </form>
         <p class="fine">Free. One email a week. Unsubscribe anytime.</p>
@@ -399,7 +400,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         </aside>
       </div>
       <div class="row-actions">
-        <a class="btn ghost" href="https://biddrophq.beehiiv.com" target="_blank" rel="noopener">Read past issues</a>
+        <a class="btn ghost" href="#signup">Get the next issue</a>
       </div>
     </div>
   </section>
@@ -495,6 +496,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <form class="signup" id="form-bottom" novalidate>
         <label for="email-bottom" style="position:absolute;left:-9999px">Email address</label>
         <input id="email-bottom" type="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn" type="submit">Send me the bids</button>
       </form>
       <p class="fine">Free. One email a week. Unsubscribe anytime.</p>
@@ -544,9 +546,15 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     var note = document.getElementById("note-" + k);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var v = form.querySelector("input").value.trim();
+      var input = form.querySelector('input[name="email"]'), btn = form.querySelector("button");
+      var v = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = "Enter a full email address, like you@yourcompany.com."; return; }
-      note.textContent = "Taking you to the BidDrop sign-up page..."; window.location.href = "https://biddrophq.beehiiv.com/subscribe";
+      btn.disabled = true; note.textContent = "Signing you up...";
+      var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value });
+      fetch("https://script.google.com/macros/s/AKfycbwIzgp28nlVteSzqrsVmXLmYh0E6tta7MQrUqVhnCFL_Ymj0r1fYQUsi0YzqgajJQZURQ/exec", { method: "POST", mode: "no-cors", body: body })
+        .then(function () { note.textContent = "You're in. Check your inbox for the free guide (look in Promotions or Spam if you don't see it)."; input.value = ""; })
+        .catch(function () { note.textContent = "Something went wrong. Try again, or email hello@biddrophq.com."; })
+        .then(function () { btn.disabled = false; });
     });
   });
 </script>
