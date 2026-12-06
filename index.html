@@ -214,6 +214,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .plan.free .btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .plan.free .btn:hover { background: var(--ink); color: var(--paper); }
 .checkout-note { font-size: 14px; color: #b4560c; min-height: 1.4em; margin-top: 14px; }
+.launch { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; color: var(--muted); }
 .soon { align-self: flex-start; font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--orange); padding: 6px 10px; border-radius: 6px; }
 
 /* Final call */
@@ -259,7 +260,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <ul class="menu-list">
         <li><a href="#about"><b>About</b><span>What BidDrop is and why it exists</span></a></li>
         <li><a href="#how"><b>How it works</b><span>We dig, we pick, you bid</span></a></li>
-        <li><a href="#sample"><b>Sample bids</b><span>A look at a real issue</span></a></li>
+        <li><a href="#sample"><b>Time zones</b><span>CST and EST, labeled on every deadline</span></a></li>
         <li><a href="#guide"><b>Free guide</b><span>15 sites where Tennessee bids get posted</span></a></li>
         <li><a href="#paid"><b>Plans</b><span>Free, Plus and Pro</span></a></li>
         <li><a href="#faq"><b>FAQ</b><span>Cost, coverage and unsubscribing</span></a></li>
@@ -289,27 +290,27 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <div class="board" aria-label="Bids from Issue 1">
         <div class="board-head"><span>From Issue #1</span><span>Due date · local time</span></div>
         <article class="slip">
-          <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">3:00 PM CT</span></div>
+          <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">3:00 PM CST</span></div>
           <div class="body">
             <p class="agency">Southwest Tennessee Community College</p>
             <h3 class="title">Theatre renovation</h3>
-            <div class="meta"><span class="tag">Memphis</span><span class="tag zone">West TN · CT</span></div>
+            <div class="meta"><span class="tag">Memphis</span><span class="tag zone">West TN · CST</span></div>
           </div>
         </article>
         <article class="slip">
-          <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">2:00 PM CT</span></div>
+          <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">2:00 PM CST</span></div>
           <div class="body">
             <p class="agency">Jackson State Community College</p>
             <h3 class="title">Student center updates</h3>
-            <div class="meta"><span class="tag">Jackson</span><span class="tag zone">West TN · CT</span></div>
+            <div class="meta"><span class="tag">Jackson</span><span class="tag zone">West TN · CST</span></div>
           </div>
         </article>
         <article class="slip">
-          <div class="stub"><span class="mon">Dec</span><span class="day">17</span><span class="time">10:00 AM CT</span></div>
+          <div class="stub"><span class="mon">Dec</span><span class="day">17</span><span class="time">10:00 AM CST</span></div>
           <div class="body">
             <p class="agency">UT Martin</p>
             <h3 class="title">Storm damage repairs</h3>
-            <div class="meta"><span class="tag">Martin</span><span class="tag">Pre-bid Dec 1</span><span class="tag zone">West TN · CT</span></div>
+            <div class="meta"><span class="tag">Martin</span><span class="tag">Pre-bid Dec 1</span><span class="tag zone">West TN · CST</span></div>
           </div>
         </article>
       </div>
@@ -335,7 +336,6 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       </div>
       <ul class="about-points">
         <li><b>Statewide</b>West, Middle and East Tennessee, from state agencies down to local governments and colleges.</li>
-        <li><b>Picked for small shops</b>Jobs a single-trade contractor or sub can realistically go after.</li>
         <li><b>Independent</b>BidDrop isn't connected to any agency. Always confirm the details with the buyer before you bid.</li>
       </ul>
     </div>
@@ -345,7 +345,6 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     <div class="wrap">
       <p class="eyebrow dark">How it works</p>
       <h2>Less digging. More bidding.</h2>
-      <p class="intro">Public bids are spread across dozens of agency websites. We do the checking so your week goes to estimating and building.</p>
       <ol class="steps">
         <li><h3>We dig</h3><p>Every week we check more than 15 Tennessee sites where public bids get posted.</p></li>
         <li><h3>We pick</h3><p>We pull the jobs worth a small shop's time, like roofing, HVAC, electrical, doors, painting and repairs.</p></li>
@@ -372,32 +371,14 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 
   <section class="section" id="sample">
     <div class="wrap">
-      <p class="eyebrow dark">Sample issue</p>
-      <h2>Here's what lands in your inbox.</h2>
-      <div class="split" style="margin-top:8px">
-        <div class="sample-list">
-          <article class="slip">
-            <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">3:00 PM CT</span></div>
-            <div class="body"><p class="agency">Southwest Tennessee Community College</p><h3 class="title">Theatre renovation</h3><div class="meta"><span class="tag">Memphis</span><span class="tag zone">CT</span></div></div>
-          </article>
-          <article class="slip">
-            <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">2:00 PM CT</span></div>
-            <div class="body"><p class="agency">Jackson State Community College</p><h3 class="title">Student center updates</h3><div class="meta"><span class="tag">Jackson</span><span class="tag zone">CT</span></div></div>
-          </article>
-          <article class="slip">
-            <div class="stub"><span class="mon">Dec</span><span class="day">17</span><span class="time">10:00 AM CT</span></div>
-            <div class="body"><p class="agency">UT Martin</p><h3 class="title">Storm damage repairs</h3><div class="meta"><span class="tag">Pre-bid Dec 1, 1:00 PM CT</span><span class="tag zone">CT</span></div></div>
-          </article>
+      <p class="eyebrow dark">Time zones</p>
+      <h2>Two clocks, one state.</h2>
+      <div class="clock" style="margin-top:28px;max-width:620px">
+        <div class="zones">
+          <div><b>CST</b><span>Central: West and Middle Tennessee</span></div>
+          <div><b>EST</b><span>Eastern: East Tennessee</span></div>
         </div>
-        <aside class="clock">
-          <p class="eyebrow dark">Two clocks, one state</p>
-          <h3>Every deadline shows its own time zone.</h3>
-          <div class="zones">
-            <div><b>CT</b><span>West and Middle Tennessee</span></div>
-            <div><b>ET</b><span>East Tennessee</span></div>
-          </div>
-          <p>We list each time the way the agency posted it, so a 2:00 PM deadline in Knoxville never gets mixed up with one in Memphis.</p>
-        </aside>
+        <p>Every deadline is listed the way the agency posted it, labeled CST or EST, so a 2:00 PM deadline in Knoxville never gets mixed up with one in Memphis.</p>
       </div>
       <div class="row-actions">
         <a class="btn ghost" href="#signup">Get the next issue</a>
@@ -424,6 +405,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <p class="eyebrow dark">Plans</p>
       <h2>The best bids, first.</h2>
       <p class="intro">Start free. Upgrade when you want the top-rated jobs before everyone else sees them.</p>
+      <p class="launch"><span class="soon">Launch pricing</span> Subscribe now and your price is locked for your first 12 months.</p>
       <div class="billing" role="group" aria-label="Billing period">
         <button type="button" id="bill-monthly" aria-pressed="true">Monthly</button>
         <button type="button" id="bill-yearly" aria-pressed="false">Yearly <span class="save">2 months free</span></button>
@@ -437,7 +419,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           <ul>
             <li>Weekly email of open Tennessee bids</li>
             <li>Jobs picked for small trade shops</li>
-            <li>Every deadline with its time zone</li>
+            <li>Every deadline labeled CST or EST</li>
           </ul>
           <a class="btn" href="#signup">Get the free list</a>
         </article>
@@ -449,7 +431,6 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           <ul>
             <li>Everything in Free</li>
             <li>The week's top-rated bids</li>
-            <li>Due dates, pre-bid meetings and where to get the plans</li>
           </ul>
           <a class="btn" href="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-checkout="plus" data-href-monthly="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-href-yearly="https://buy.stripe.com/3cI4gA2lw0kC5jdaJz2oE01">Subscribe to Plus</a>
         </article>
@@ -479,10 +460,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <h2>Quick answers.</h2>
       <div class="faq">
         <details open><summary>Is BidDrop free?</summary><p>Yes. The weekly email is free. Plus and Pro add the week's top-rated bids.</p></details>
-        <details><summary>How often will I hear from you?</summary><p>One email a week, with the open bids worth a look and their deadlines.</p></details>
-        <details><summary>What parts of Tennessee do you cover?</summary><p>The whole state. Every deadline is listed in its own time zone: CT for West and Middle Tennessee, ET for East Tennessee.</p></details>
-        <details><summary>Do I need to be a general contractor?</summary><p>No. Plenty of these jobs fit subs and single-trade shops.</p></details>
-        <details><summary>Where do I get the bid documents?</summary><p>Each pick tells you where the agency posted the plans and how to get them.</p></details>
+        <details><summary>What parts of Tennessee do you cover?</summary><p>The whole state: West, Middle and East Tennessee.</p></details>
+        <details><summary>Will the price go up?</summary><p>Plus is $29 a month and Pro is $49 a month at launch. If you subscribe now, your price stays the same for your first 12 months.</p></details>
         <details><summary>How do I unsubscribe?</summary><p>Every email has an unsubscribe link at the bottom. One click and you're off the list.</p></details>
       </div>
     </div>
