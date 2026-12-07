@@ -107,6 +107,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding-block: 72px 80px; }
 .hero h1 { font-size: clamp(44px, 7vw, 84px); margin: 16px 0 20px; }
 .hero h1 em { font-style: normal; color: var(--orange); }
+.hero h1 .h1-line { display: block; }
 .hero .lede { font-size: 19px; color: var(--on-navy-muted); max-width: 34em; margin-bottom: 28px; }
 .hero-copy { display: flex; flex-direction: column; min-width: 0; }
 .hero-copy .fine { margin-top: 10px; }
@@ -169,6 +170,38 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .zones b { display: block; font: 900 30px/1 var(--font-display); font-stretch: 75%; color: var(--navy); }
 .zones span { font-size: 14px; color: var(--muted); }
 .clock p { color: var(--muted); font-size: 16px; }
+.ex { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.ex-crumbs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 12px; }
+.ex-crumbs li { font: 600 13px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; }
+.ex-crumbs button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); }
+.ex-crumbs button:hover, .ex-crumbs button:focus-visible { background: var(--navy); color: var(--on-navy); }
+.ex-crumbs li + li::before { content: "\203A"; margin-right: 8px; color: var(--muted); }
+.ex-step { font-weight: 700; margin: 4px 0 14px; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.ex-tile { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); transition: transform .12s, border-color .12s, background .12s; }
+.ex-tile:hover, .ex-tile:focus-visible { transform: translateY(-2px); border-color: var(--orange); background: #fff7f0; }
+.ex-tile b { font: 850 20px/1.1 var(--font-display); font-stretch: 85%; color: var(--navy); }
+.ex-tile span { font-size: 14px; color: var(--muted); }
+.ex-tile .ex-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ex-tile .ex-bar i { display: block; height: 100%; background: var(--orange); }
+.ex-tile.all { background: var(--navy); border-color: var(--navy); }
+.ex-tile.all b, .ex-tile.all span { color: var(--on-navy); }
+.ex-tile.all:hover { background: var(--navy-2); }
+.ex-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ex-stats div { background: var(--paper); border-radius: 12px; padding: 16px; }
+.ex-stats b { display: block; font: 900 40px/1 var(--font-display); font-stretch: 75%; color: var(--navy); }
+.ex-stats span { font-size: 14px; color: var(--muted); }
+.ex-stats i { font-style: normal; display: inline-block; margin-left: 4px; padding: 2px 6px; border-radius: 4px; background: var(--orange); color: #fff; font: 700 11px/1.3 var(--font-mono); text-transform: uppercase; }
+.ex-note { color: var(--muted); margin: 16px 0 0; }
+.ex-reset { cursor: pointer; }
+@media (max-width: 560px) { .ex { padding: 16px; } .ex-stats b { font-size: 30px; } .ex-grid { grid-template-columns: 1fr 1fr; } }
+.trades .trade-extra { display: none; }
+.trades.open .trade-extra { display: list-item; animation: tradeIn .18s ease-out; }
+@keyframes tradeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.trades .trade-more-wrap { padding: 0; border: 0; background: none; }
+.trade-more { cursor: pointer; font: 700 15px/1 var(--font-body); padding: 12px 16px; border-radius: 999px; border: 0; background: var(--orange); color: #fff; }
+.trade-more:hover, .trade-more:focus-visible { background: var(--orange-hi); }
+@media (prefers-reduced-motion: reduce) { .trades.open .trade-extra { animation: none; } }
 .row-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* Guide + paid */
@@ -260,7 +293,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <ul class="menu-list">
         <li><a href="#about"><b>About</b><span>What BidDrop is and why it exists</span></a></li>
         <li><a href="#how"><b>How it works</b><span>We dig, we pick, you bid</span></a></li>
-        <li><a href="#sample"><b>Time zones</b><span>CST and EST, labeled on every deadline</span></a></li>
+        <li><a href="#explore"><b>Open bids</b><span>See what’s open by county and trade</span></a></li>
         <li><a href="#guide"><b>Free guide</b><span>15 sites where Tennessee bids get posted</span></a></li>
         <li><a href="#paid"><b>Plans</b><span>Free, Plus and Pro</span></a></li>
         <li><a href="#faq"><b>FAQ</b><span>Cost, coverage and unsubscribing</span></a></li>
@@ -275,7 +308,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">Tennessee public bids · every week</p>
-        <h1>Open Tennessee bids, <em>in your inbox</em> every week.</h1>
+        <h1><span class="h1-line">Open Tennessee bids,</span><em class="h1-line">in your inbox</em><span class="h1-line">every week.</span></h1>
         <p class="lede">BidDrop digs through the state, city, county and university bid sites so you don't have to. You get the jobs a small trade shop can actually go after, with the deadline and where to get the documents.</p>
         <form class="signup" id="form-top" novalidate>
           <label for="email-top" class="sr" style="position:absolute;left:-9999px">Email address</label>
@@ -347,7 +380,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <h2>Less digging. More bidding.</h2>
       <ol class="steps">
         <li><h3>We dig</h3><p>Every week we check more than 15 Tennessee sites where public bids get posted.</p></li>
-        <li><h3>We pick</h3><p>We pull the jobs worth a small shop's time, like roofing, HVAC, electrical, doors, painting and repairs.</p></li>
+        <li><h3>We pick</h3><p>We pull the jobs worth a small shop's time, from roofing, HVAC and electrical to concrete, fencing, landscaping and repairs.</p></li>
         <li><h3>You bid</h3><p>Each pick comes with the due date and time, any pre-bid meeting, and where to get the plans.</p></li>
       </ol>
     </div>
@@ -359,7 +392,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <p class="eyebrow dark">Who it's for</p>
         <h2>Built for small trade contractors.</h2>
         <ul class="trades" aria-label="Trades we cover">
-          <li>Roofing</li><li>HVAC</li><li>Electrical</li><li>Doors</li><li>Painting</li><li>Repairs</li>
+          <li>Roofing</li><li>HVAC</li><li>Electrical</li><li>Plumbing</li><li>Painting</li><li class="trade-extra">Fire protection</li><li class="trade-extra">Low-voltage &amp; security</li><li class="trade-extra">Generators</li><li class="trade-extra">Doors &amp; hardware</li><li class="trade-extra">Glass &amp; storefronts</li><li class="trade-extra">Flooring</li><li class="trade-extra">Concrete &amp; paving</li><li class="trade-extra">Masonry</li><li class="trade-extra">Fencing &amp; gates</li><li class="trade-extra">Landscaping &amp; grounds</li><li class="trade-extra">Site work &amp; excavation</li><li class="trade-extra">Demolition &amp; abatement</li><li class="trade-extra">Janitorial</li><li class="trade-extra">Repairs &amp; maintenance</li><li class="trade-more-wrap"><button type="button" class="trade-more" id="trade-more" aria-expanded="false">+14 more</button></li>
         </ul>
       </div>
       <div class="prose">
@@ -369,19 +402,28 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     </div>
   </section>
 
-  <section class="section" id="sample">
+  <section class="section" id="explore">
     <div class="wrap">
-      <p class="eyebrow dark">Time zones</p>
-      <h2>Two clocks, one state.</h2>
-      <div class="clock" style="margin-top:28px;max-width:620px">
-        <div class="zones">
-          <div><b>CST</b><span>Central: West and Middle Tennessee</span></div>
-          <div><b>EST</b><span>Eastern: East Tennessee</span></div>
+      <p class="eyebrow dark">Open bids right now</p>
+      <h2>See what's open near you.</h2>
+      <p class="intro">Pick your part of the state, then your county and trade. Counts come from our bid list, updated <span id="ex-updated"></span>.</p>
+      <div class="ex" id="ex">
+        <ol class="ex-crumbs" id="ex-crumbs" aria-label="Your selections"></ol>
+        <p class="ex-step" id="ex-step"></p>
+        <div class="ex-grid" id="ex-grid" role="list"></div>
+        <div class="ex-result" id="ex-result" hidden>
+          <div class="ex-stats">
+            <div><b id="ex-open">0</b><span>open bids</span></div>
+            <div><b id="ex-high">0</b><span>rated High <i>Plus only</i></span></div>
+            <div><b id="ex-next">-</b><span>next deadline</span></div>
+          </div>
+          <p class="ex-note">Free subscribers get 3 hand-picked bids every Tuesday. Plus gets every open bid, including the top-rated ones.</p>
+          <div class="row-actions">
+            <a class="btn" href="#signup">Get the free list</a>
+            <a class="btn ghost" href="#paid">See Plus</a>
+            <button class="btn ghost ex-reset" type="button" id="ex-reset">Start over</button>
+          </div>
         </div>
-        <p>Every deadline is listed the way the agency posted it, labeled CST or EST, so a 2:00 PM deadline in Knoxville never gets mixed up with one in Memphis.</p>
-      </div>
-      <div class="row-actions">
-        <a class="btn ghost" href="#signup">Get the next issue</a>
       </div>
     </div>
   </section>
@@ -543,6 +585,68 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       note.style.fontWeight = "700";
       document.getElementById("signup").scrollIntoView();
     }
+  })();
+  (function () {
+    var BIDS = [["East","Anderson","HVAC","2026-12-09",0],["East","Anderson","Painting & Flooring","2026-12-10",1],["East","Hamilton","Electrical","2027-01-08",0],["East","Hamilton","Electrical","2027-01-15",0],["East","Hamilton","Generator & Emergency Power","2026-12-08",1],["East","Hamilton","HVAC","2027-02-03",1],["East","Hamilton","Multi-trade","2026-12-17",0],["East","Hamilton","Roofing","2026-12-17",0],["East","Knox","Doors & Building Specialties","2026-12-22",0],["East","Knox","Generator & Emergency Power","2026-12-15",1],["East","Knox","Multi-trade","2026-12-15",0],["East","Knox","Multi-trade","2026-12-29",0],["East","Marion","Multi-trade","2026-12-16",0],["East","McMinn","Doors & Building Specialties","2026-12-16",0],["East","McMinn","Multi-trade","2026-12-08",0],["East","McMinn","Multi-trade","2026-12-16",0],["East","McMinn","Multi-trade","2026-12-16",0],["East","Morgan","HVAC","2026-12-30",0],["East","Rhea","Painting & Flooring","2026-12-24",0],["East","Sullivan","HVAC","2026-12-10",0],["East","Sullivan","Low-Voltage & Security","2026-12-09",0],["East","Sullivan","Multi-trade","2026-12-30",0],["East","Washington","Multi-trade","2026-12-17",0],["Middle","Davidson","Low-Voltage & Security","2026-12-18",0],["Middle","Montgomery","HVAC","2026-12-11",1],["Middle","Montgomery","Roofing","2026-12-09",0],["Middle","Moore","Electrical","2026-12-16",1],["Middle","Putnam","Roofing","2026-12-17",1],["Middle","Warren","Multi-trade","2026-12-17",0],["West","Fayette","Multi-trade","2026-12-21",0],["West","Hardeman","Roofing","2026-12-18",1],["West","Madison","Multi-trade","2026-12-16",0],["West","Shelby","HVAC","2026-12-16",0],["West","Shelby","HVAC","2026-12-16",1],["West","Shelby","Multi-trade","2026-12-16",0],["West","Weakley","Demolition & Abatement","2026-12-16",0],["West","Weakley","Multi-trade","2026-12-16",0],["West","Weakley","Multi-trade","2026-12-17",0]]; // [region, county, trade, due, isHigh]: counts only, no bid names
+    var UPDATED = "2026-12-07";
+    var el = function (id) { return document.getElementById(id); };
+    var state = {};
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    function fmt(iso) { var p = iso.split("-"); return months[+p[1] - 1] + " " + (+p[2]); }
+    el("ex-updated").textContent = fmt(UPDATED);
+    function match(b) { return (!state.region || b[0] === state.region) && (!state.county || state.county === "*" || b[1] === state.county) && (!state.trade || state.trade === "*" || b[2] === state.trade); }
+    function group(list, idx) { var m = {}; list.forEach(function (b) { m[b[idx]] = (m[b[idx]] || 0) + 1; }); return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
+    function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+    function tile(label, sub, pct, onClick, cls) {
+      var t = document.createElement("button"); t.type = "button"; t.className = "ex-tile" + (cls ? " " + cls : ""); t.setAttribute("role", "listitem");
+      var b = document.createElement("b"); b.textContent = label; t.appendChild(b);
+      var sp = document.createElement("span"); sp.textContent = sub; t.appendChild(sp);
+      if (pct != null) { var bar = document.createElement("div"); bar.className = "ex-bar"; var fill = document.createElement("i"); fill.style.width = pct + "%"; bar.appendChild(fill); t.appendChild(bar); }
+      t.title = label + ": " + sub; t.addEventListener("click", onClick); return t;
+    }
+    function crumbs() {
+      var c = el("ex-crumbs"); c.innerHTML = "";
+      var steps = [["All of Tennessee", {}]];
+      if (state.region) steps.push([state.region + " TN", { region: state.region }]);
+      if (state.county) steps.push([state.county === "*" ? "All counties" : state.county + " County", { region: state.region, county: state.county }]);
+      if (state.trade) steps.push([state.trade === "*" ? "All trades" : state.trade, null]);
+      steps.forEach(function (s) { var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button"; b.textContent = s[0]; b.addEventListener("click", function () { if (!s[1]) return; state = Object.assign({}, s[1]); render(); }); li.appendChild(b); c.appendChild(li); });
+    }
+    function render() {
+      crumbs();
+      var grid = el("ex-grid"), step = el("ex-step"), res = el("ex-result"), list = BIDS.filter(match), max = 1, rows;
+      grid.innerHTML = ""; res.hidden = true; grid.hidden = false;
+      if (!state.region) {
+        step.textContent = "1. Pick your part of the state";
+        rows = group(list, 0); rows.forEach(function (r) { max = Math.max(max, r[1]); });
+        ["East", "Middle", "West"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
+      } else if (!state.county) {
+        step.textContent = "2. Pick your county";
+        grid.appendChild(tile("All counties", plural(list.length, "open bid"), null, function () { state.county = "*"; render(); }, "all"));
+        rows = group(list, 1); rows.forEach(function (r) { max = Math.max(max, r[1]); });
+        rows.forEach(function (r) { grid.appendChild(tile(r[0] + " County", plural(r[1], "open bid"), Math.round(r[1] / max * 100), function () { state.county = r[0]; render(); })); });
+      } else if (!state.trade) {
+        step.textContent = "3. Pick your trade";
+        grid.appendChild(tile("All trades", plural(list.length, "open bid"), null, function () { state.trade = "*"; render(); }, "all"));
+        rows = group(list, 2); rows.forEach(function (r) { max = Math.max(max, r[1]); });
+        rows.forEach(function (r) { grid.appendChild(tile(r[0], plural(r[1], "open bid"), Math.round(r[1] / max * 100), function () { state.trade = r[0]; render(); })); });
+      } else {
+        step.textContent = "Here's what's open";
+        grid.hidden = true; res.hidden = false;
+        var high = list.filter(function (b) { return b[4]; }).length;
+        var next = list.map(function (b) { return b[3]; }).sort()[0];
+        el("ex-open").textContent = list.length; el("ex-high").textContent = high; el("ex-next").textContent = next ? fmt(next) : "-";
+      }
+    }
+    el("ex-reset").addEventListener("click", function () { state = {}; render(); el("explore").scrollIntoView({ behavior: "smooth" }); });
+    render();
+  })();
+  (function () {
+    var btn = document.getElementById("trade-more"); if (!btn) return;
+    var list = btn.closest(".trades"), n = list.querySelectorAll(".trade-extra").length;
+    function set(open) { list.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show less" : "+" + n + " more"; list.appendChild(btn.parentNode); }
+    btn.addEventListener("click", function () { set(!list.classList.contains("open")); });
+    if (window.matchMedia("(hover: hover)").matches) btn.addEventListener("mouseenter", function () { set(true); });
   })();
 </script>
 
