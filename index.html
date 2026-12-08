@@ -594,7 +594,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     function fmt(iso) { var p = iso.split("-"); return months[+p[1] - 1] + " " + (+p[2]); }
     el("ex-updated").textContent = fmt(UPDATED);
-    function match(b) { return (!state.region || b[0] === state.region) && (!state.county || state.county === "*" || b[1] === state.county) && (!state.trade || state.trade === "*" || b[2] === state.trade); }
+    function match(b) { return (!state.region || state.region === "*" || b[0] === state.region) && (!state.county || state.county === "*" || b[1] === state.county) && (!state.trade || state.trade === "*" || b[2] === state.trade); }
     function group(list, idx) { var m = {}; list.forEach(function (b) { m[b[idx]] = (m[b[idx]] || 0) + 1; }); return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
     function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
     function tile(label, sub, pct, onClick, cls) {
@@ -606,8 +606,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     }
     function crumbs() {
       var c = el("ex-crumbs"); c.innerHTML = "";
-      var steps = [["All of Tennessee", {}]];
-      if (state.region) steps.push([state.region + " TN", { region: state.region }]);
+      var steps = [["All of Tennessee", state.region ? {} : { region: "*" }]];
+      if (state.region && state.region !== "*") steps.push([state.region + " TN", { region: state.region }]);
       if (state.county) steps.push([state.county === "*" ? "All counties" : state.county + " County", { region: state.region, county: state.county }]);
       if (state.trade) steps.push([state.trade === "*" ? "All trades" : state.trade, null]);
       steps.forEach(function (s) { var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button"; b.textContent = s[0]; b.addEventListener("click", function () { if (!s[1]) return; state = Object.assign({}, s[1]); render(); }); li.appendChild(b); c.appendChild(li); });
@@ -619,7 +619,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       if (!state.region) {
         step.textContent = "1. Pick your part of the state";
         rows = group(list, 0); rows.forEach(function (r) { max = Math.max(max, r[1]); });
-        ["East", "Middle", "West"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
+        grid.appendChild(tile("All of Tennessee", plural(list.length, "open bid"), null, function () { state.region = "*"; render(); }, "all"));
+        ["West", "Middle", "East"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
       } else if (!state.county) {
         step.textContent = "2. Pick your county";
         grid.appendChild(tile("All counties", plural(list.length, "open bid"), null, function () { state.county = "*"; render(); }, "all"));
