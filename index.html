@@ -105,6 +105,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .ask select { width: 100%; font: 500 16px/1.2 var(--font-body); color: var(--ink); background: var(--card); border: 0; border-radius: 8px; padding: 10px 8px; min-height: 44px; cursor: pointer; }
 .ask select:focus-visible { outline: 3px solid var(--orange-hi); outline-offset: 1px; }
 .final .ask { width: 100%; margin: 0 auto; text-align: left; }
+.ask-note, .final .ask-note { margin: 8px 0 0; font-size: 14px; color: var(--on-navy-muted); }
 @media (max-width: 560px) { .ask { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .signup { flex-direction: column; } .signup input { padding: 12px; } }
 
@@ -317,10 +318,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <p class="eyebrow">Tennessee public bids · every week</p>
         <h1><span class="h1-line">Open Tennessee bids,</span><em class="h1-line">in your inbox</em><span class="h1-line">every week.</span></h1>
         <p class="lede">BidDrop digs through the state, city, county and university bid sites so you don't have to. You get the jobs a small trade shop can actually go after, with the deadline and where to get the documents.</p>
-        <div class="ask" role="group" aria-label="About you (optional)">
+        <p class="ask-note">Optional: tell us your trade and area so we can send bids that fit.</p>
+        <div class="ask" role="group" aria-label="About you, optional">
           <div class="ask-field"><label for="trade-top">Your trade</label><select id="trade-top" name="trade" form="form-top"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
           <div class="ask-field"><label for="region-top">Where you work</label><select id="region-top" name="region" form="form-top"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
-          <div class="ask-field"><label for="found-top">How did you find us?</label><select id="found-top" name="found_us" form="form-top"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
+          <div class="ask-field"><label for="found-top">How you found us</label><select id="found-top" name="found_us" form="form-top"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
         </div>
         <form class="signup" id="form-top" novalidate>
           <label for="email-top" class="sr" style="position:absolute;left:-9999px">Email address</label>
@@ -535,10 +537,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <p class="eyebrow">New bids every week</p>
       <h2>Bids don't wait. Neither should you.</h2>
       <p>Deadlines come fast, so don't delay.</p>
-      <div class="ask" role="group" aria-label="About you (optional)">
+      <p class="ask-note">Optional: tell us your trade and area so we can send bids that fit.</p>
+      <div class="ask" role="group" aria-label="About you, optional">
         <div class="ask-field"><label for="trade-bottom">Your trade</label><select id="trade-bottom" name="trade" form="form-bottom"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
         <div class="ask-field"><label for="region-bottom">Where you work</label><select id="region-bottom" name="region" form="form-bottom"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
-        <div class="ask-field"><label for="found-bottom">How did you find us?</label><select id="found-bottom" name="found_us" form="form-bottom"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
+        <div class="ask-field"><label for="found-bottom">How you found us</label><select id="found-bottom" name="found_us" form="form-bottom"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
       </div>
       <form class="signup" id="form-bottom" novalidate>
         <label for="email-bottom" style="position:absolute;left:-9999px">Email address</label>
