@@ -651,5 +651,24 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   })();
 </script>
 
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_nfALT5PJ4n3CZPUjDgJosm5jE2ZUtcgkUHLoUh8RHLBQ", { api_host: "https://us.i.posthog.com", persistence: "memory", person_profiles: "identified_only" });
+  (function () {
+    // BidDrop events: sign-ups (no email sent to PostHog), plan clicks, explorer use
+    document.addEventListener("submit", function (e) {
+      var f = e.target; if (!f.classList || !f.classList.contains("signup")) return;
+      var k = (f.id || "").replace("form-", ""), tr = document.getElementById("trade-" + k), rg = document.getElementById("region-" + k);
+      posthog.capture("signup_submitted", { form: k, trade: tr ? tr.value : "", region: rg ? rg.value : "" });
+    }, true);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-checkout]");
+      if (a) { var y = document.getElementById("bill-yearly"); posthog.capture("plan_checkout_clicked", { plan: a.getAttribute("data-checkout"), period: y && y.getAttribute("aria-pressed") === "true" ? "yearly" : "monthly" }); return; }
+      var t = e.target.closest && e.target.closest(".ex-tile");
+      if (t) { var b = t.querySelector("b"); posthog.capture("explorer_tile_clicked", { tile: b ? b.textContent : "" }); }
+    }, true);
+  })();
+</script>
+
 </body>
 </html>
