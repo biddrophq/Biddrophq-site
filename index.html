@@ -294,7 +294,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <li><a href="#about"><b>About</b><span>What BidDrop is and why it exists</span></a></li>
         <li><a href="#how"><b>How it works</b><span>We dig, we pick, you bid</span></a></li>
         <li><a href="#explore"><b>Open bids</b><span>See what’s open by county and trade</span></a></li>
-        <li><a href="#guide"><b>Free guide</b><span>15 sites where Tennessee bids get posted</span></a></li>
+        <li><a href="#guide"><b>Free downloads</b><span>Bid sites guide and public bid checklist</span></a></li>
         <li><a href="#paid"><b>Plans</b><span>Free, Plus and Pro</span></a></li>
         <li><a href="#faq"><b>FAQ</b><span>Cost, coverage and unsubscribing</span></a></li>
         <li><a href="#contact"><b>Contact</b><span>hello@biddrophq.com</span></a></li>
@@ -439,6 +439,15 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           <a class="btn" href="#signup">Sign up free to get the guide</a>
         </div>
       </div>
+      <div class="guide">
+        <div class="cover" aria-hidden="true"><small>FREE CHECKLIST</small><b>10</b><span>Checks before you price a public job</span></div>
+        <div>
+          <p class="eyebrow dark">Free checklist</p>
+          <h2>Tennessee Public Bid Checklist.</h2>
+          <p>Ten quick checks before you price a Tennessee public job: license limits, bonds, addenda and what has to be on the bid envelope, so a missed detail doesn't void your bid.</p>
+          <a class="btn" href="#signup">Sign up free to get the checklist</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -573,7 +582,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       btn.disabled = true; note.textContent = "Signing you up...";
       var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value });
       fetch("https://script.google.com/macros/s/AKfycbwIzgp28nlVteSzqrsVmXLmYh0E6tta7MQrUqVhnCFL_Ymj0r1fYQUsi0YzqgajJQZURQ/exec", { method: "POST", mode: "no-cors", body: body })
-        .then(function () { note.textContent = "You're in. Check your inbox for the free guide (look in Promotions or Spam if you don't see it)."; input.value = ""; })
+        .then(function () { note.textContent = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it)."; input.value = ""; })
         .catch(function () { note.textContent = "Something went wrong. Try again, or email hello@biddrophq.com."; })
         .then(function () { btn.disabled = false; });
     });
