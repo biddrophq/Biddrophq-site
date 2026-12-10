@@ -99,6 +99,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .signup:focus-within { box-shadow: 0 0 0 3px var(--orange-hi); }
 .fine { font-size: 14px; color: var(--on-navy-muted); }
 .form-note { font-size: 14px; color: var(--orange-hi); min-height: 1.4em; }
+.found { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 12px; font-size: 14px; color: var(--on-navy-muted); }
+.found label b { color: var(--on-navy); font-weight: 600; }
+.found select { font: 500 16px/1.2 var(--font-body); color: var(--ink); background: var(--card); border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
+.found select:focus-visible { outline: 3px solid var(--orange-hi); outline-offset: 1px; }
+.final .found { justify-content: center; margin: 0; }
 @media (max-width: 460px) { .signup { flex-direction: column; } .signup input { padding: 12px; } }
 
 /* Hero */
@@ -310,6 +315,16 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <p class="eyebrow">Tennessee public bids · every week</p>
         <h1><span class="h1-line">Open Tennessee bids,</span><em class="h1-line">in your inbox</em><span class="h1-line">every week.</span></h1>
         <p class="lede">BidDrop digs through the state, city, county and university bid sites so you don't have to. You get the jobs a small trade shop can actually go after, with the deadline and where to get the documents.</p>
+        <div class="found">
+          <label for="found-top"><b>How did you find us?</b> (optional)</label>
+          <select id="found-top" name="found_us" form="form-top">
+            <option value="">Choose one</option>
+            <option value="facebook_group">Facebook group</option>
+            <option value="facebook_page">Facebook Page</option>
+            <option value="friend">A friend</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
         <form class="signup" id="form-top" novalidate>
           <label for="email-top" class="sr" style="position:absolute;left:-9999px">Email address</label>
           <input id="email-top" type="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required>
@@ -523,6 +538,16 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <p class="eyebrow">New bids every week</p>
       <h2>Bids don't wait. Neither should you.</h2>
       <p>Deadlines come fast, so don't delay.</p>
+      <div class="found">
+        <label for="found-bottom"><b>How did you find us?</b> (optional)</label>
+        <select id="found-bottom" name="found_us" form="form-bottom">
+          <option value="">Choose one</option>
+          <option value="facebook_group">Facebook group</option>
+          <option value="facebook_page">Facebook Page</option>
+          <option value="friend">A friend</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
       <form class="signup" id="form-bottom" novalidate>
         <label for="email-bottom" style="position:absolute;left:-9999px">Email address</label>
         <input id="email-bottom" type="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required>
@@ -580,9 +605,10 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       var v = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = "Enter a full email address, like you@yourcompany.com."; return; }
       btn.disabled = true; note.textContent = "Signing you up...";
-      var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value });
+      var found = document.getElementById("found-" + k);
+      var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value, found_us: found.value });
       fetch("https://script.google.com/macros/s/AKfycbwIzgp28nlVteSzqrsVmXLmYh0E6tta7MQrUqVhnCFL_Ymj0r1fYQUsi0YzqgajJQZURQ/exec", { method: "POST", mode: "no-cors", body: body })
-        .then(function () { note.textContent = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it)."; input.value = ""; })
+        .then(function () { note.textContent = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it)."; input.value = ""; found.value = ""; })
         .catch(function () { note.textContent = "Something went wrong. Try again, or email hello@biddrophq.com."; })
         .then(function () { btn.disabled = false; });
     });
