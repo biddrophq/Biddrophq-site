@@ -229,8 +229,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .plans > * { min-width: 0; }
 @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-.plan.pro { box-shadow: 0 0 0 2px var(--orange); border-color: transparent; }
-.plan.adv { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.plan.adv { background: var(--navy); color: var(--on-navy); border-color: transparent; box-shadow: 0 0 0 3px var(--orange); }
 .plan h3 { font-size: 30px; }
 .plan .tier { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #b4560c; }
 .plan.adv .tier { color: var(--orange); }
@@ -247,6 +246,22 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .plan.free .btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .plan.free .btn:hover { background: var(--ink); color: var(--paper); }
 .checkout-note { font-size: 14px; color: #b4560c; min-height: 1.4em; margin-top: 14px; }
+.rec { display: inline-block; margin-left: 6px; padding: 4px 8px; border-radius: 6px; background: var(--orange); color: var(--navy); font: 600 11px/1 var(--font-mono); letter-spacing: .06em; vertical-align: middle; }
+.trial-note { font-size: 13px; color: var(--on-navy-muted); margin-top: -6px; text-align: center; }
+.week { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; }
+.week-head { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #b4560c; margin-bottom: 14px; }
+.week-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.week-grid > * { min-width: 0; }
+@media (max-width: 760px) { .week-grid { grid-template-columns: 1fr; } }
+.week-grid b { display: block; font: 800 20px/1.2 var(--font-display); margin-bottom: 4px; }
+.week-grid span { color: var(--muted); font-size: 15px; }
+.week-grid em { font-style: normal; font-weight: 700; color: var(--ink); }
+.week-roi { margin-top: 16px; font-size: 15px; font-weight: 600; }
+.sticky-up { position: fixed; left: 50%; bottom: 16px; transform: translate(-50%, 140%); transition: transform .25s ease; z-index: 50; display: flex; align-items: center; gap: 12px; background: var(--navy); color: var(--on-navy); padding: 10px 10px 10px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(2,22,49,.25); font-size: 15px; max-width: calc(100% - 24px); }
+.sticky-up.show { transform: translate(-50%, 0); }
+.sticky-up .btn { padding: 10px 16px; font-size: 14px; white-space: nowrap; }
+@media (max-width: 480px) { .sticky-up span { display: none; } .sticky-up { padding-left: 10px; } }
+@media (prefers-reduced-motion: reduce) { .sticky-up { transition: none; } }
 .launch { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; color: var(--muted); }
 .soon { align-self: flex-start; font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--orange); padding: 6px 10px; border-radius: 6px; }
 
@@ -420,7 +435,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           <p class="ex-note">Free subscribers get 3 hand-picked bids every Tuesday. Plus gets every open bid, including the top-rated ones.</p>
           <div class="row-actions">
             <a class="btn" href="#signup">Get the free list</a>
-            <a class="btn ghost" href="#paid">See Plus</a>
+            <a class="btn ghost" href="#paid" data-upgrade="explorer">See Plus</a>
             <button class="btn ghost ex-reset" type="button" id="ex-reset">Start over</button>
           </div>
         </div>
@@ -481,12 +496,13 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           <p class="per" data-monthly="&nbsp;" data-yearly="Works out to $24.17 a month">&nbsp;</p>
           <ul>
             <li>Everything in Free</li>
-            <li>The week's top-rated bids</li>
+            <li>Every open bid on our list, not just 3</li>
+            <li>The week's top-rated bids for small crews, ranked first</li>
           </ul>
           <a class="btn" href="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-checkout="plus" data-href-monthly="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-href-yearly="https://buy.stripe.com/3cI4gA2lw0kC5jdaJz2oE01">Subscribe to Plus</a>
         </article>
         <article class="plan adv">
-          <p class="tier">Pro</p>
+          <p class="tier">Pro <span class="rec">Recommended</span></p>
           <h3>BidDrop Pro</h3>
           <div class="price"><b data-monthly="$49" data-yearly="$490">$49</b><span data-monthly="per month" data-yearly="per year">per month</span></div>
           <p class="per" data-monthly="&nbsp;" data-yearly="Works out to $40.83 a month">&nbsp;</p>
@@ -498,8 +514,18 @@ main [id], footer[id] { scroll-margin-top: 80px; }
             <li>A plain-English summary of each bid's scope and requirements</li>
             <li>Fill-in templates for common bid paperwork</li>
           </ul>
-          <a class="btn" href="https://buy.stripe.com/4gMdRa2lw2sKbHBaJz2oE02" data-checkout="pro" data-href-monthly="https://buy.stripe.com/4gMdRa2lw2sKbHBaJz2oE02" data-href-yearly="https://buy.stripe.com/9B6eVegcm1oGdPJbND2oE03">Subscribe to Pro</a>
+          <a class="btn" href="https://buy.stripe.com/6oUbJ26BM8R84f98Br2oE05" data-checkout="pro" data-href-monthly="https://buy.stripe.com/6oUbJ26BM8R84f98Br2oE05" data-href-yearly="https://buy.stripe.com/fZueVef8i8R82712d32oE06">Start 14-day free trial</a>
+          <p class="trial-note" data-monthly="$0 today, then $49 a month. Cancel before day 15 and you won't be charged." data-yearly="$0 today, then $490 a year. Cancel before day 15 and you won't be charged.">$0 today, then $49 a month. Cancel before day 15 and you won't be charged.</p>
         </article>
+      </div>
+      <div class="week" id="week" aria-label="What each plan gets this week">
+        <p class="week-head">What each plan gets this week</p>
+        <div class="week-grid">
+          <div><b>Free</b><span>3 hand-picked bids</span></div>
+          <div><b>Plus</b><span><em id="wk-open">all</em> open bids, <em id="wk-high">the</em> rated High ranked first</span></div>
+          <div><b>Pro</b><span>Only the bids that match your trade and counties, with an alert the day each one posts</span></div>
+        </div>
+        <p class="week-roi">One public job won is usually worth more than years of BidDrop.</p>
       </div>
       <p class="checkout-note" id="checkout-note" role="status"></p>
     </div>
@@ -513,6 +539,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <details open><summary>Is BidDrop free?</summary><p>Yes. The weekly email is free. Plus and Pro add the week's top-rated bids.</p></details>
         <details><summary>What parts of Tennessee do you cover?</summary><p>The whole state: West, Middle and East Tennessee.</p></details>
         <details><summary>Will the price go up?</summary><p>Plus is $29 a month and Pro is $49 a month at launch. If you subscribe now, your price stays the same for your first 12 months.</p></details>
+        <details><summary>Is there a free trial?</summary><p>Yes, Pro comes with a 14-day free trial. A card is required, and you pay $0 today. Cancel before day 15 and you won't be charged.</p></details>
         <details><summary>How do I unsubscribe?</summary><p>Every email has an unsubscribe link at the bottom. One click and you're off the list.</p></details>
       </div>
     </div>
@@ -534,6 +561,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     </div>
   </section>
 </main>
+
+<div class="sticky-up" id="sticky-up" aria-hidden="true">
+  <span>Top-rated bids go to Plus and Pro first.</span>
+  <a class="btn" href="#paid" data-upgrade="sticky" tabindex="-1">See Plus &amp; Pro</a>
+</div>
 
 <footer class="foot" id="contact">
   <div class="wrap">
@@ -650,6 +682,19 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     }
     el("ex-reset").addEventListener("click", function () { state = {}; render(); el("explore").scrollIntoView({ behavior: "smooth" }); });
     render();
+    (function () {
+      var today = new Date(); var iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+      var open = BIDS.filter(function (b) { return b[3] >= iso; }), high = open.filter(function (b) { return b[4]; }).length;
+      if (open.length) { el("wk-open").textContent = "all " + open.length; el("wk-high").textContent = high ? high : "the"; }
+    })();
+    (function () {
+      var bar = el("sticky-up"), link = bar.querySelector("a"), hero = el("signup"), paid = el("paid"), fin = document.querySelector(".final");
+      if (!("IntersectionObserver" in window)) return;
+      var seen = { hero: true, paid: false, fin: false };
+      function upd() { var on = !seen.hero && !seen.paid && !seen.fin; bar.classList.toggle("show", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); link.tabIndex = on ? 0 : -1; }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === hero ? "hero" : e.target === paid ? "paid" : "fin"] = e.isIntersecting; }); upd(); });
+      [hero, paid, fin].forEach(function (n) { if (n) io.observe(n); });
+    })();
   })();
   (function () {
     var btn = document.getElementById("trade-more"); if (!btn) return;
@@ -673,6 +718,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("[data-checkout]");
       if (a) { var y = document.getElementById("bill-yearly"); posthog.capture("plan_checkout_clicked", { plan: a.getAttribute("data-checkout"), period: y && y.getAttribute("aria-pressed") === "true" ? "yearly" : "monthly" }); return; }
+      var u = e.target.closest && e.target.closest("[data-upgrade]");
+      if (u) { posthog.capture("upgrade_cta_clicked", { location: u.getAttribute("data-upgrade") }); return; }
       var t = e.target.closest && e.target.closest(".ex-tile");
       if (t) { var b = t.querySelector("b"); posthog.capture("explorer_tile_clicked", { tile: b ? b.textContent : "" }); }
     }, true);
