@@ -225,7 +225,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .billing button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); }
 .billing .save { font: 600 11px/1 var(--font-mono); color: #b4560c; margin-left: 4px; }
 .billing button[aria-pressed="true"] .save { color: var(--orange); }
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; align-items: stretch; max-width: 760px; }
 .plans > * { min-width: 0; }
 @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
@@ -295,7 +295,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <li><a href="#how"><b>How it works</b><span>We dig, we pick, you bid</span></a></li>
         <li><a href="#explore"><b>Open bids</b><span>See what’s open by county and trade</span></a></li>
         <li><a href="#guide"><b>Free downloads</b><span>Bid sites guide and public bid checklist</span></a></li>
-        <li><a href="#paid"><b>Plans</b><span>Free, Plus and Pro</span></a></li>
+        <li><a href="#paid"><b>Plans</b><span>Free and Plus</span></a></li>
         <li><a href="#faq"><b>FAQ</b><span>Cost, coverage and unsubscribing</span></a></li>
         <li><a href="#contact"><b>Contact</b><span>hello@biddrophq.com</span></a></li>
       </ul>
@@ -482,23 +482,10 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           <ul>
             <li>Everything in Free</li>
             <li>The week's top-rated bids</li>
+            <li>14 days free. Cancel before day 15 and you won't be charged</li>
+            <li class="tbd">Matched bid alerts by trade and county: coming soon.</li>
           </ul>
-          <a class="btn" href="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-checkout="plus" data-href-monthly="https://buy.stripe.com/9B600k2lwebs4f92d32oE00" data-href-yearly="https://buy.stripe.com/3cI4gA2lw0kC5jdaJz2oE01">Subscribe to Plus</a>
-        </article>
-        <article class="plan adv">
-          <p class="tier">Pro</p>
-          <h3>BidDrop Pro</h3>
-          <div class="price"><b data-monthly="$49" data-yearly="$490">$49</b><span data-monthly="per month" data-yearly="per year">per month</span></div>
-          <p class="per" data-monthly="&nbsp;" data-yearly="Works out to $40.83 a month">&nbsp;</p>
-          <ul>
-            <li>Everything in Plus</li>
-            <li>Personal bid matching</li>
-            <li>Bids matched to your trade and the counties you work in</li>
-            <li>An alert as soon as a matching bid posts</li>
-            <li>A plain-English summary of each bid's scope and requirements</li>
-            <li>Fill-in templates for common bid paperwork</li>
-          </ul>
-          <a class="btn" href="https://buy.stripe.com/4gMdRa2lw2sKbHBaJz2oE02" data-checkout="pro" data-href-monthly="https://buy.stripe.com/4gMdRa2lw2sKbHBaJz2oE02" data-href-yearly="https://buy.stripe.com/9B6eVegcm1oGdPJbND2oE03">Subscribe to Pro</a>
+          <a class="btn" href="https://buy.stripe.com/aFa3cw5xI3wOdPJeZP2oE07" data-checkout="plus" data-href-monthly="https://buy.stripe.com/aFa3cw5xI3wOdPJeZP2oE07" data-href-yearly="https://buy.stripe.com/28E5kE7FQ1oGdPJ04V2oE09">Start a 14-day free trial</a>
         </article>
       </div>
       <p class="checkout-note" id="checkout-note" role="status"></p>
@@ -510,9 +497,9 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <p class="eyebrow dark">FAQ</p>
       <h2>Quick answers.</h2>
       <div class="faq">
-        <details open><summary>Is BidDrop free?</summary><p>Yes. The weekly email is free. Plus and Pro add the week's top-rated bids.</p></details>
+        <details open><summary>Is BidDrop free?</summary><p>Yes. The weekly email is free. Plus adds the week's top-rated bids, and you can try it free for 14 days.</p></details>
         <details><summary>What parts of Tennessee do you cover?</summary><p>The whole state: West, Middle and East Tennessee.</p></details>
-        <details><summary>Will the price go up?</summary><p>Plus is $29 a month and Pro is $49 a month at launch. If you subscribe now, your price stays the same for your first 12 months.</p></details>
+        <details><summary>Will the price go up?</summary><p>Plus is $29 a month at launch. If you subscribe now, your price stays the same for your first 12 months.</p></details>
         <details><summary>How do I unsubscribe?</summary><p>Every email has an unsubscribe link at the bottom. One click and you're off the list.</p></details>
       </div>
     </div>
