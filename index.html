@@ -60,6 +60,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav a:hover { color: var(--on-navy); }
 .nav .btn { color: var(--navy); }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--on-navy); border: 2px solid var(--navy-line); border-radius: 10px; padding: 8px 12px; font: 700 14px/1 var(--font-body); cursor: pointer; }
+@media (max-width: 460px) { .nav { gap: 12px; } .menu-btn { padding: 8px 10px; gap: 0; } .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--orange); }
 .bars { display: inline-flex; flex-direction: column; gap: 4px; width: 18px; }
 .bars i { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
@@ -102,8 +103,9 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 @media (max-width: 460px) { .signup { flex-direction: column; } .signup input { padding: 12px; } }
 
 /* Hero */
-.hero { background: var(--navy); color: var(--on-navy); position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--navy-line) 1px, transparent 1px), linear-gradient(90deg, var(--navy-line) 1px, transparent 1px); background-size: 48px 48px; opacity: .35; mask-image: linear-gradient(110deg, transparent 40%, #000 95%); -webkit-mask-image: linear-gradient(110deg, transparent 40%, #000 95%); pointer-events: none; }
+.hero { background: var(--navy) url("img/hero-tools.jpg") right center / cover no-repeat; color: var(--on-navy); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(2,22,49,.96) 0%, rgba(2,22,49,.85) 45%, rgba(2,22,49,.35) 100%); pointer-events: none; }
+@media (max-width: 900px) { .hero { background-image: url("img/hero-tools-960.jpg"); background-position: 85% center; } .hero::after { background: linear-gradient(180deg, rgba(2,22,49,.70) 0%, rgba(2,22,49,.88) 100%); } }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding-block: 72px 80px; }
 .hero h1 { font-size: clamp(44px, 7vw, 84px); margin: 16px 0 20px; }
 .hero h1 em { font-style: normal; color: var(--orange); }
