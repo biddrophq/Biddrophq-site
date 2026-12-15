@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BidDrop | Tennessee public bids for trade contractors</title>
-<meta name="description" content="Free weekly email of open Tennessee public bids for small trade contractors. State, city, county and university jobs, with deadlines and where to get the bid documents.">
+<meta name="description" content="Free weekly email of open Tennessee public bids for small trade contractors. State, city, county and university jobs for small trade shops, every Tuesday.">
 <meta property="og:title" content="BidDrop | Tennessee public bids for trade contractors">
-<meta property="og:description" content="Free weekly email of open Tennessee public bids for small trade contractors. State, city, county and university jobs, with deadlines and where to get the bid documents.">
+<meta property="og:description" content="Free weekly email of open Tennessee public bids for small trade contractors. State, city, county and university jobs for small trade shops, every Tuesday.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biddrophq.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F57D22'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23021631'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Arial' font-weight='900' font-size='27' fill='%23fafafa'%3EB%3C/text%3E%3C/svg%3E">
@@ -60,14 +60,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav a:hover { color: var(--on-navy); }
 .nav .btn { color: var(--navy); }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--on-navy); border: 2px solid var(--navy-line); border-radius: 10px; padding: 8px 12px; font: 700 14px/1 var(--font-body); cursor: pointer; }
-@media (max-width: 460px) { .nav { gap: 12px; } .menu-btn { padding: 8px 10px; gap: 0; } .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--orange); }
 .bars { display: inline-flex; flex-direction: column; gap: 4px; width: 18px; }
 .bars i { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
 .menu-btn[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
 .menu-btn[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-@media (max-width: 520px) { .cta-head { display: none; } }
+
 .menu-panel { background: var(--navy-2); border-top: 1px solid var(--navy-line); box-shadow: 0 18px 30px rgba(2,22,49,.35); max-height: calc(100vh - 70px); overflow-y: auto; }
 .menu-list { list-style: none; margin: 0; padding: 16px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
 .menu-list a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; text-decoration: none; color: var(--on-navy); }
@@ -100,14 +99,6 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .signup:focus-within { box-shadow: 0 0 0 3px var(--orange-hi); }
 .fine { font-size: 14px; color: var(--on-navy-muted); }
 .form-note { font-size: 14px; color: var(--orange-hi); min-height: 1.4em; }
-.ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 4px 0 12px; }
-.ask-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.ask label { font: 600 13px/1.2 var(--font-body); color: var(--on-navy-muted); }
-.ask select { width: 100%; font: 500 16px/1.2 var(--font-body); color: var(--ink); background: var(--card); border: 0; border-radius: 8px; padding: 10px 8px; min-height: 44px; cursor: pointer; }
-.ask select:focus-visible { outline: 3px solid var(--orange-hi); outline-offset: 1px; }
-.final .ask { width: 100%; margin: 0 auto; text-align: left; }
-.ask-note, .final .ask-note { margin: 8px 0 0; font-size: 14px; color: var(--on-navy-muted); }
-@media (max-width: 560px) { .ask { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .signup { flex-direction: column; } .signup input { padding: 12px; } }
 
 /* Hero */
@@ -235,7 +226,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .billing button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); }
 .billing .save { font: 600 11px/1 var(--font-mono); color: #b4560c; margin-left: 4px; }
 .billing button[aria-pressed="true"] .save { color: var(--orange); }
-.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; align-items: stretch; max-width: 760px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; align-items: stretch; }
 .plans > * { min-width: 0; }
 @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
@@ -276,6 +267,90 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .foot .small { grid-column: 1 / -1; font-size: 13px; color: #7f8ea6; max-width: 70em; }
 .copy-mail { font: 600 14px/1 var(--font-mono); color: var(--on-navy); user-select: all; }
 @media (max-width: 640px) { .foot .wrap { grid-template-columns: 1fr; } }
+
+/* Dec 8 review additions */
+.signup-extra { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; margin-top: 10px; }
+.signup-extra select { flex: 1 1 200px; min-width: 0; appearance: none; background: var(--navy-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a8b6cb' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--on-navy); border: 1px solid var(--navy-line); border-radius: 10px; font: 500 15px/1.2 var(--font-body); padding: 11px 34px 11px 12px; cursor: pointer; }
+.signup-extra select:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.final .signup-extra select { background-color: var(--navy-2); }
+.bonus { font-size: 15px; color: var(--on-navy); margin: 14px 0 4px; }
+.bonus b { color: var(--orange); }
+.next-issue { font: 600 13px/1.3 var(--font-mono); letter-spacing: .04em; color: var(--on-navy-muted); }
+.board-foot { text-align: right; }
+.board-foot a { color: var(--orange-hi); font-weight: 700; font-size: 15px; }
+.closing { background: var(--orange); color: var(--navy); }
+.closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 14px; font-weight: 600; }
+.closing b { font: 850 22px/1 var(--font-display); font-stretch: 85%; margin-right: 6px; }
+.closing a { color: var(--navy); font-weight: 800; white-space: nowrap; }
+.teasers { margin-top: 44px; }
+.teasers h3 { font-size: 28px; }
+.teasers > p { color: var(--muted); margin: 6px 0 18px; }
+.teaser-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.teaser { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; overflow: hidden; }
+.teaser .lock { display: inline-block; font: 600 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--navy); color: var(--on-navy); padding: 6px 8px; border-radius: 999px; }
+.teaser b { display: block; font: 800 21px/1.15 var(--font-display); font-stretch: 85%; margin: 10px 0 2px; }
+.teaser span { color: var(--muted); font-size: 15px; }
+.teaser .blur { margin-top: 12px; display: grid; gap: 6px; filter: blur(4px); user-select: none; }
+.teaser .blur i { display: block; height: 10px; border-radius: 4px; background: var(--line); }
+.teaser .blur i:nth-child(2) { width: 70%; } .teaser .blur i:nth-child(3) { width: 45%; }
+.teasers .row-actions { margin-top: 18px; }
+.how-who { margin-top: 48px; }
+.proof-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 28px; }
+.proof-stats div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.proof-stats b { display: block; font: 900 48px/1 var(--font-display); font-stretch: 75%; color: var(--navy); }
+.proof-stats span { color: var(--muted); }
+.proof-cta { margin-top: 22px; }
+.plan { position: relative; }
+.badge { position: absolute; top: -13px; left: 20px; background: var(--orange); color: var(--navy); font: 700 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; }
+.plan .alt { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.value { margin-top: 22px; font-weight: 600; }
+.foot .legal a { color: inherit; }
+.plan-wide { margin-top: 16px; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px 28px; flex-wrap: wrap; }
+.plan-wide h3 { font-size: 26px; }
+.plan-wide .btn { width: auto; }
+.free-copy { color: var(--muted); margin: 6px 0 0; max-width: 560px; }
+
+.trial-note { font-size: 15px; line-height: 1.45; color: var(--ink); margin: 10px 0 0; text-align: center; }
+.trial-note b { color: #b4560c; }
+@media (max-width: 520px) { .nav { gap: 8px; } .nav .cta-head { padding: 9px 10px; font-size: 13px; } .menu-label { display: none; } .menu-btn { padding: 8px 10px; } .brand { font-size: 20px; } .brand svg { width: 28px; height: 28px; } }
+.ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 4px 0 12px; }
+.ask-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ask label { font: 600 13px/1.2 var(--font-body); color: var(--on-navy-muted); }
+.ask select { width: 100%; font: 500 16px/1.2 var(--font-body); color: var(--ink); background: var(--card); border: 0; border-radius: 8px; padding: 10px 8px; min-height: 44px; cursor: pointer; }
+.ask select:focus-visible { outline: 3px solid var(--orange-hi); outline-offset: 1px; }
+.final .ask { width: 100%; margin: 0 auto; text-align: left; }
+.ask-note, .final .ask-note { margin: 8px 0 0; font-size: 14px; color: var(--on-navy-muted); }
+@media (max-width: 560px) { .ask { grid-template-columns: 1fr; } }
+.plans-one { grid-template-columns: minmax(0, 520px); }
+.plan .tbd { color: var(--muted); font-style: italic; }
+
+.refer-tiers { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.refer-tiers li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.refer-tiers b { display: block; font: 600 13px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #b4560c; margin-bottom: 6px; }
+.refer-tiers span { font-weight: 700; font-size: 17px; }
+.refer-form { display: flex; gap: 10px; max-width: 560px; }
+.refer-form input { flex: 1; min-width: 0; font: 400 16px var(--font-body); padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
+.refer-out { margin-top: 16px; max-width: 560px; }
+.refer-link { font: 600 15px/1.4 var(--font-mono); background: #fff; border: 1px dashed #b4560c; border-radius: 10px; padding: 12px 14px; word-break: break-all; }
+.refer-share { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.refer-fine { font-size: 14px; color: var(--muted); margin-top: 18px; max-width: 40em; }
+@media (max-width: 900px) { .refer-tiers { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .refer-form { flex-direction: column; } }
+
+.closed-ex { margin-top: 18px; background: var(--card); border: 1px dashed #b4560c; border-radius: 12px; padding: 18px 20px; max-width: 720px; }
+.closed-ex .lock { display: inline-block; font: 600 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: #b4560c; color: #fff; padding: 6px 8px; border-radius: 999px; margin: 0; }
+.closed-ex h4 { font-size: 20px; margin: 10px 0 4px; }
+.closed-ex .closed-meta { margin: 0 0 10px; color: var(--muted); }
+.closed-ex dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 0; }
+.closed-ex dt { font-weight: 700; }
+.closed-ex dd { margin: 0; color: var(--ink); }
+.closed-ex .closed-foot { margin: 12px 0 0; font-weight: 700; }
+@media (max-width: 520px) { .closed-ex dl { grid-template-columns: 1fr; } .closed-ex dd { margin-bottom: 6px; } }
+
+.refer-strip { background: #FFF4EA; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 18px; }
+.refer-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.refer-strip p { margin: 0; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -292,7 +367,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   <div class="wrap">
     <a class="brand" href="#top" aria-label="BidDrop home"><svg aria-hidden="true"><use href="#logo"/></svg>BidDrop</a>
     <div class="nav">
-      <a class="btn small cta-head" href="#signup">Get the free list</a>
+      <a class="btn small cta-head" href="#signup">Get the free email</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span>
       </button>
@@ -301,13 +376,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   <nav class="menu-panel" id="menu-panel" aria-label="Site menu" hidden>
     <div class="wrap">
       <ul class="menu-list">
-        <li><a href="#about"><b>About</b><span>What BidDrop is and why it exists</span></a></li>
+        <li><a href="#explore"><b>Open bids</b><span>See what's open by region and trade</span></a></li>
         <li><a href="#how"><b>How it works</b><span>We dig, we pick, you bid</span></a></li>
-        <li><a href="#explore"><b>Open bids</b><span>See what’s open by county and trade</span></a></li>
-        <li><a href="#guide"><b>Free downloads</b><span>Bid sites guide and public bid checklist</span></a></li>
-        <li><a href="#paid"><b>Plans</b><span>Free and Plus</span></a></li>
-        <li><a href="#faq"><b>FAQ</b><span>Cost, coverage and unsubscribing</span></a></li>
-        <li><a href="#contact"><b>Contact</b><span>hello@biddrophq.com</span></a></li>
+        <li><a href="#paid"><b>Plans</b><span>Plus and Free</span></a></li>
+        <li><a href="#refer"><b>Refer a contractor</b><span>Earn free Plus time</span></a></li>
+        <li><a href="#faq"><b>FAQ</b><span>Cost, coverage, ratings and cancelling</span></a></li>
       </ul>
     </div>
   </nav>
@@ -319,49 +392,28 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <div class="hero-copy">
         <p class="eyebrow">Tennessee public bids · every week</p>
         <h1><span class="h1-line">Open Tennessee bids,</span><em class="h1-line">in your inbox</em><span class="h1-line">every week.</span></h1>
-        <p class="lede">BidDrop digs through the state, city, county and university bid sites so you don't have to. You get the jobs a small trade shop can actually go after, with the deadline and where to get the documents.</p>
-        <p class="ask-note">Optional: tell us your trade and area so we can find more bids for work like yours.</p>
-        <div class="ask" role="group" aria-label="About you, optional">
-          <div class="ask-field"><label for="trade-top">Your trade</label><select id="trade-top" name="trade" form="form-top"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
-          <div class="ask-field"><label for="region-top">Where you work</label><select id="region-top" name="region" form="form-top"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
-          <div class="ask-field"><label for="found-top">How you found us</label><select id="found-top" name="found_us" form="form-top"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
-        </div>
+        <p class="lede">BidDrop digs through the state, city, county and university bid sites so you don't have to. You get the jobs a small trade shop can actually go after, every Tuesday.</p>
         <form class="signup" id="form-top" novalidate>
           <label for="email-top" class="sr" style="position:absolute;left:-9999px">Email address</label>
           <input id="email-top" type="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="btn" type="submit">Get the free list</button>
         </form>
-        <p class="fine">Free. One email a week. Unsubscribe anytime.</p>
+        <p class="ask-note">Optional: tell us your trade and area so we can find more bids for work like yours.</p>
+        <div class="ask" role="group" aria-label="About you, optional">
+          <div class="ask-field"><label for="trade-top">Your trade</label><select id="trade-top" name="trade" form="form-top"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
+          <div class="ask-field"><label for="region-top">Where you work</label><select id="region-top" name="region" form="form-top"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
+          <div class="ask-field"><label for="found-top">How you found us</label><select id="found-top" name="found_us" form="form-top"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
+        </div>
+        <p class="bonus"><b>Bonus:</b> your welcome email includes our free guide, <em>15 Tennessee websites where public bids get posted</em>, and the <em>Tennessee Public Bid Checklist</em>. Want every bid in full? Try Plus free for 14 days, no card needed.</p>
+        <p class="fine">Free. One email a week. Unsubscribe anytime. <span class="next-issue" data-next-issue></span></p>
         <p class="form-note" id="note-top" role="status"></p>
       </div>
 
-      <div class="board" aria-label="Bids from Issue 1">
-        <div class="board-head"><span>From Issue #1</span><span>Due date · local time</span></div>
-        <article class="slip">
-          <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">3:00 PM CST</span></div>
-          <div class="body">
-            <p class="agency">Southwest Tennessee Community College</p>
-            <h3 class="title">Theatre renovation</h3>
-            <div class="meta"><span class="tag">Memphis</span><span class="tag zone">West TN · CST</span></div>
-          </div>
-        </article>
-        <article class="slip">
-          <div class="stub"><span class="mon">Dec</span><span class="day">16</span><span class="time">2:00 PM CST</span></div>
-          <div class="body">
-            <p class="agency">Jackson State Community College</p>
-            <h3 class="title">Student center updates</h3>
-            <div class="meta"><span class="tag">Jackson</span><span class="tag zone">West TN · CST</span></div>
-          </div>
-        </article>
-        <article class="slip">
-          <div class="stub"><span class="mon">Dec</span><span class="day">17</span><span class="time">10:00 AM CST</span></div>
-          <div class="body">
-            <p class="agency">UT Martin</p>
-            <h3 class="title">Storm damage repairs</h3>
-            <div class="meta"><span class="tag">Martin</span><span class="tag">Pre-bid Dec 1</span><span class="tag zone">West TN · CST</span></div>
-          </div>
-        </article>
+      <div class="board" aria-label="Open bids from this week's list">
+        <div class="board-head"><span>Open this week</span><span>Due date</span></div>
+        <div id="board-slips"></div>
+        <p class="board-foot"><a href="#paid">See every bid, with full details, in Plus &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -373,56 +425,23 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     </div>
   </div>
 
-  <section class="section" id="about">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow dark">About BidDrop</p>
-        <h2>Public work, found for you.</h2>
-        <div class="prose">
-          <p>Tennessee's state agencies, cities, counties and colleges post their projects on dozens of separate websites. Small shops lose good jobs simply because they never saw the notice in time.</p>
-          <p>BidDrop is a weekly email that fixes that. <strong>We read the bid boards so you can spend your week estimating and building.</strong></p>
-        </div>
-      </div>
-      <ul class="about-points">
-        <li><b>Statewide</b>West, Middle and East Tennessee, from state agencies down to local governments and colleges.</li>
-        <li><b>Independent</b>BidDrop isn't connected to any agency. Always confirm the details with the buyer before you bid.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="how">
+  <div class="closing" id="closing" hidden>
     <div class="wrap">
-      <p class="eyebrow dark">How it works</p>
-      <h2>Less digging. More bidding.</h2>
-      <ol class="steps">
-        <li><h3>We dig</h3><p>Every week we check more than 15 Tennessee sites where public bids get posted.</p></li>
-        <li><h3>We pick</h3><p>We pull the jobs worth a small shop's time, from roofing, HVAC and electrical to concrete, fencing, landscaping and repairs.</p></li>
-        <li><h3>You bid</h3><p>Each pick comes with the due date and time, any pre-bid meeting, and where to get the plans.</p></li>
-      </ol>
+      <p style="margin:0"><b id="closing-n">0</b><span id="closing-text">bids close in the next 7 days.</span></p>
+      <a href="#explore">See what's open near you &rarr;</a>
     </div>
-  </section>
+  </div>
 
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow dark">Who it's for</p>
-        <h2>Built for small trade contractors.</h2>
-        <ul class="trades" aria-label="Trades we cover">
-          <li>Roofing</li><li>HVAC</li><li>Electrical</li><li>Plumbing</li><li>Painting</li><li class="trade-extra">Fire protection</li><li class="trade-extra">Low-voltage &amp; security</li><li class="trade-extra">Generators</li><li class="trade-extra">Doors &amp; hardware</li><li class="trade-extra">Glass &amp; storefronts</li><li class="trade-extra">Flooring</li><li class="trade-extra">Concrete &amp; paving</li><li class="trade-extra">Masonry</li><li class="trade-extra">Fencing &amp; gates</li><li class="trade-extra">Landscaping &amp; grounds</li><li class="trade-extra">Site work &amp; excavation</li><li class="trade-extra">Demolition &amp; abatement</li><li class="trade-extra">Janitorial</li><li class="trade-extra">Repairs &amp; maintenance</li><li class="trade-more-wrap"><button type="button" class="trade-more" id="trade-more" aria-expanded="false">+14 more</button></li>
-        </ul>
-      </div>
-      <div class="prose">
-        <p>You run a small crew. You're good at the work, but you don't have someone sitting at a desk watching bid boards all day. <strong>That's what BidDrop is for.</strong></p>
-        <p>You don't need to be a general contractor. Plenty of these jobs are a fit for subs and single-trade shops.</p>
-      </div>
-    </div>
-  </section>
+
+
+
+
 
   <section class="section" id="explore">
     <div class="wrap">
       <p class="eyebrow dark">Open bids right now</p>
       <h2>See what's open near you.</h2>
-      <p class="intro">Pick your part of the state, then your county and trade. Counts come from our bid list, updated <span id="ex-updated"></span>.</p>
+      <p class="intro">Pick your part of the state, then your trade. Counts come from our bid list, updated <span id="ex-updated"></span>.</p>
       <div class="ex" id="ex">
         <ol class="ex-crumbs" id="ex-crumbs" aria-label="Your selections"></ol>
         <p class="ex-step" id="ex-step"></p>
@@ -441,70 +460,132 @@ main [id], footer[id] { scroll-margin-top: 80px; }
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section" id="guide">
-    <div class="wrap offer single">
-      <div class="guide">
-        <div class="cover" aria-hidden="true"><small>FREE GUIDE</small><b>15</b><span>Tennessee websites where public bids get posted</span></div>
-        <div>
-          <p class="eyebrow dark">Free guide</p>
-          <h2>15 Tennessee websites where public bids get posted.</h2>
-          <p>Know where to look. This guide lists the sites the state, cities, counties and colleges use to post their bids, so you can check them yourself any time.</p>
-          <a class="btn" href="#signup">Sign up free to get the guide</a>
+      <div class="teasers" id="teasers" hidden>
+        <p class="eyebrow dark">Plus only this week</p>
+        <h3>Top-rated bids free readers don't see.</h3>
+        <p>High means the job is worth a small shop's time: the size fits the effort, and we found no deal-breakers like a mandatory meeting that already passed, paper-only bidding or a too-short deadline. Plus members get the full details: buyer, scope, deadline and where to get the plans.</p>
+        <div class="teaser-grid" id="teaser-grid"></div>
+        <div class="closed-ex">
+          <p class="lock">Example · now closed</p>
+          <h4>A recent High-rated job, in full</h4>
+          <p class="closed-meta"><b>Painting &amp; Flooring · East TN</b> · Closed Dec 10, 2026</p>
+          <dl>
+            <dt>Buyer</dt><dd>State of Tennessee (STREAM), for the Green McAdoo Cultural Center in Clinton</dd>
+            <dt>Scope</dt><dd>Tear out the damaged gym floor and install a full replacement</dd>
+            <dt>Why High</dt><dd>One defined flooring job near Knoxville, a good size for a flooring crew, with no deal-breakers</dd>
+            <dt>Plans</dt><dd>From the designer, Design Innovation Architects. Bids opened by WebEx.</dd>
+          </dl>
+          <p class="closed-foot">Plus members got all of this while the bid was still open.</p>
         </div>
-      </div>
-      <div class="guide">
-        <div class="cover" aria-hidden="true"><small>FREE CHECKLIST</small><b>10</b><span>Checks before you price a public job</span></div>
-        <div>
-          <p class="eyebrow dark">Free checklist</p>
-          <h2>Tennessee Public Bid Checklist.</h2>
-          <p>Ten quick checks before you price a Tennessee public job: license limits, bonds, addenda and what has to be on the bid envelope, so a missed detail doesn't void your bid.</p>
-          <a class="btn" href="#signup">Sign up free to get the checklist</a>
-        </div>
+        <div class="row-actions"><a class="btn" href="#paid">Unlock them with Plus</a></div>
       </div>
     </div>
   </section>
-
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="eyebrow dark">How it works</p>
+      <h2>Less digging. More bidding.</h2>
+      <p class="intro">Tennessee's agencies, cities, counties and colleges post their projects on dozens of separate websites. Small shops lose good jobs because they never saw the notice in time. BidDrop reads the bid boards so you can spend your week estimating and building.</p>
+      <ol class="steps">
+        <li><h3>We dig</h3><p>Every week we check more than 15 Tennessee sites where public bids get posted, in West, Middle and East Tennessee.</p></li>
+        <li><h3>We pick</h3><p>We pull the jobs worth a small shop's time and rate each one High, Medium or Low.</p></li>
+        <li><h3>You bid</h3><p>Free picks show the trade, region, rough size and due date. Plus adds the buyer, scope, pre-bid meeting and where to get the plans.</p></li>
+      </ol>
+      <div class="split how-who">
+        <div>
+          <h3 style="font-size:30px;margin-bottom:14px">Built for small trade contractors.</h3>
+          <ul class="trades" aria-label="Trades we cover">
+          <li>Roofing</li><li>HVAC</li><li>Electrical</li><li>Plumbing</li><li>Painting</li><li class="trade-extra">Fire protection</li><li class="trade-extra">Low-voltage &amp; security</li><li class="trade-extra">Generators</li><li class="trade-extra">Doors &amp; hardware</li><li class="trade-extra">Glass &amp; storefronts</li><li class="trade-extra">Flooring</li><li class="trade-extra">Concrete &amp; paving</li><li class="trade-extra">Masonry</li><li class="trade-extra">Fencing &amp; gates</li><li class="trade-extra">Landscaping &amp; grounds</li><li class="trade-extra">Site work &amp; excavation</li><li class="trade-extra">Demolition &amp; abatement</li><li class="trade-extra">Janitorial</li><li class="trade-extra">Repairs &amp; maintenance</li><li class="trade-more-wrap"><button type="button" class="trade-more" id="trade-more" aria-expanded="false">+14 more</button></li>
+        </ul>
+        </div>
+        <div class="prose">
+          <p>You don't need to be a general contractor. Plenty of these jobs fit subs and single-trade shops.</p>
+          <p>BidDrop is independent and not connected to any agency. Always confirm the details with the buyer before you bid.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+  <div class="refer-strip"><div class="wrap"><p><b>Know another trade shop?</b> Send them your link and earn free Plus time when they join.</p><a class="btn small" href="#refer">Get your referral link</a></div></div>
+  <section class="section" id="proof">
+    <div class="wrap">
+      <p class="eyebrow dark">By the numbers</p>
+      <h2>Real bids, tracked every week.</h2>
+      <div class="proof-stats">
+        <div><b data-stat="open">38</b><span>open Tennessee bids on our list right now</span></div>
+        <div><b data-stat="trades">12</b><span>trades with open bids</span></div>
+        <div><b>15+</b><span>state, city, county and college bid sites checked every week</span></div>
+        <div><b>3</b><span>issues sent so far, every Tuesday at 7 AM ET</span></div>
+      </div>
+    </div>
+  </section>
   <section class="section" id="paid">
     <div class="wrap">
       <p class="eyebrow dark">Plans</p>
       <h2>The best bids, first.</h2>
-      <p class="intro">Start free. Upgrade when you want the top-rated jobs before everyone else sees them.</p>
+      <p class="intro">Plus gets you every open Tennessee bid with full details, including the top-rated jobs free readers never see.</p>
       <p class="launch"><span class="soon">Launch pricing</span> Subscribe now and your price is locked for your first 12 months.</p>
       <div class="billing" role="group" aria-label="Billing period">
         <button type="button" id="bill-monthly" aria-pressed="true">Monthly</button>
         <button type="button" id="bill-yearly" aria-pressed="false">Yearly <span class="save">1 month free</span></button>
       </div>
-      <div class="plans">
-        <article class="plan free">
-          <p class="tier">Free</p>
-          <h3>BidDrop</h3>
-          <div class="price"><b>$0</b><span>forever</span></div>
-          <p class="per">&nbsp;</p>
-          <ul>
-            <li>Weekly email of open Tennessee bids</li>
-            <li>Jobs picked for small trade shops</li>
-            <li>Every deadline labeled CST or EST</li>
-          </ul>
-          <a class="btn" href="#signup">Get the free list</a>
-        </article>
-        <article class="plan pro">
+      <div class="plans plans-one">
+        <article class="plan pro" id="plan-plus">
+          <span class="badge">14 days free</span>
           <p class="tier">Plus</p>
           <h3>BidDrop Plus</h3>
           <div class="price"><b data-monthly="$29" data-yearly="$319">$29</b><span data-monthly="per month" data-yearly="per year">per month</span></div>
-          <p class="per" data-monthly="&nbsp;" data-yearly="Works out to $26.58 a month">&nbsp;</p>
+          <p class="per" data-monthly="or $319 a year (1 month free)" data-yearly="Works out to $26.58 a month">or $319 a year (1 month free)</p>
           <ul>
-            <li>Everything in Free</li>
-            <li>The week's top-rated bids</li>
-            <li>14 days free. Cancel before day 15 and you won't be charged</li>
-            <li class="tbd">Matched bid alerts by trade and county: coming soon.</li>
+            <li>Every open Tennessee bid on our list, not just 3 a week</li>
+            <li>Full details: buyer, scope, deadline and where to get the plans</li>
+            <li>The week's top-rated (High) bids, unlocked</li>
+            <li class="tbd">Matched bid alerts by trade and county: coming soon</li>
           </ul>
-          <a class="btn" href="https://buy.stripe.com/aFa3cw5xI3wOdPJeZP2oE07" data-checkout="plus" data-href-monthly="https://buy.stripe.com/aFa3cw5xI3wOdPJeZP2oE07" data-href-yearly="https://buy.stripe.com/aFadRa3pAaZg9ztg3T2oE0a">Start a 14-day free trial</a>
+          <a class="btn" href="https://buy.stripe.com/28E14o0dogjAaDxbND2oE0b" data-checkout="plus" data-href-monthly="https://buy.stripe.com/28E14o0dogjAaDxbND2oE0b" data-href-yearly="https://buy.stripe.com/5kQdRa8JU1oG9zt9Fv2oE0c">Start your 14-day free trial</a>
+          <p class="trial-note"><b>No card needed.</b> Free for 14 days. Want to keep Plus after that? Add a card before day 15 and it's $29 a month (or $319 a year) until you cancel.</p>
         </article>
       </div>
+      <article class="plan free plan-wide" id="plan-free">
+        <div>
+          <p class="tier">Free</p>
+          <h3>Not ready to upgrade?</h3>
+          <p class="free-copy">Get a few open Tennessee bids every Tuesday, free, with the trade, region, rough size and due date. Want every bid in full? <b>Try Plus free for 14 days, no card needed.</b></p>
+        </div>
+        <a class="btn" href="#signup">Get the free email</a>
+      </article>
+      <p class="value">One small public job won can pay for years of Plus.</p>
       <p class="checkout-note" id="checkout-note" role="status"></p>
+    </div>
+  </section>
+
+  <section class="section" id="refer">
+    <div class="wrap">
+      <p class="eyebrow dark">Refer a contractor</p>
+      <h2>Share BidDrop. Earn free Plus.</h2>
+      <p class="intro">Know another Tennessee trade shop that should see these bids? Send them your link. They get the free weekly list and bid-site guide. You get free Plus time.</p>
+      <ul class="refer-tiers">
+        <li><b>1 referral</b><span>2 weeks of Plus free</span></li>
+        <li><b>3 referrals</b><span>1 month of Plus free</span></li>
+        <li><b>5 referrals</b><span>2 months of Plus free</span></li>
+        <li><b>8+ referrals</b><span>3 months free + early access to new features</span></li>
+      </ul>
+      <form class="refer-form" id="refer-form" novalidate>
+        <label class="sr-only" for="refer-email">Your email</label>
+        <input id="refer-email" type="email" autocomplete="email" placeholder="The email you signed up with" required>
+        <button class="btn" type="submit">Get my referral link</button>
+      </form>
+      <p class="checkout-note" id="refer-note" role="status"></p>
+      <div class="refer-out" id="refer-out" hidden>
+        <div class="refer-link" id="refer-link"></div>
+        <div class="refer-share">
+          <button class="btn small" type="button" id="refer-copy">Copy link</button>
+          <a class="btn small ghost" id="refer-sms" href="#">Share via text</a>
+          <a class="btn small ghost" id="refer-fb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+        </div>
+      </div>
+      <p class="refer-fine">Rewards stack. A referral counts once the new person stays on the list for 14 days, and rewards are added within 48 hours.</p>
     </div>
   </section>
 
@@ -513,9 +594,15 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <p class="eyebrow dark">FAQ</p>
       <h2>Quick answers.</h2>
       <div class="faq">
-        <details open><summary>Is BidDrop free?</summary><p>Yes. The weekly email is free. Plus adds the week's top-rated bids, and you can try it free for 14 days.</p></details>
+        <details open><summary>How do High ratings work?</summary><p>We read every bid and rate it High, Medium or Low for a small trade shop. We weigh the size of the job against the effort to bid it, the distance, the likely competition and any deal-breakers, like a mandatory meeting that already passed, paper-only bidding or a deadline too short to price. Plus gets the High-rated bids with full details. The free email shows a few of them each week as locked previews, plus one recently closed High bid in full so you can see what Plus gets.</p></details>
+        <details><summary>Is BidDrop free?</summary><p>Yes. The weekly email is free. Plus adds every open bid with full details, with the top-rated ones first. Matched alerts by trade and county are coming soon.</p></details>
         <details><summary>What parts of Tennessee do you cover?</summary><p>The whole state: West, Middle and East Tennessee.</p></details>
-        <details><summary>Will the price go up?</summary><p>Plus is $29 a month at launch. If you subscribe now, your price stays the same for your first 12 months.</p></details>
+        <details><summary>Will the price go up?</summary><p>Plus is $29 a month or $319 a year at launch. If you subscribe now, your price stays the same for your first 12 months.</p></details>
+        <details><summary>How fresh is the bid list?</summary><p>We check every source each week before Tuesday's issue. The open-bid counts on this page show the date they were last updated, and bids drop off once their deadline passes.</p></details>
+        <details><summary>Do you cover federal bids?</summary><p>Not right now. BidDrop covers Tennessee state agencies, cities, counties, and colleges and universities.</p></details>
+        <details><summary>How does the free trial work?</summary><p>Plus is free for 14 days, and you don't need a card to start. To keep Plus after the trial, add a card before day 15. If you don't, the trial simply ends and you keep getting the free email. You can add a card, update it or cancel anytime at <a href="https://billing.stripe.com/p/login/9B600k2lwebs4f92d32oE00">your Plus billing page</a>.</p></details>
+        <details><summary>Do you cover other states?</summary><p>Not yet. BidDrop covers Tennessee today. Want your state next? Email hello@biddrophq.com and tell us which one.</p></details>
+        <details><summary>Can I cancel a paid plan?</summary><p>Yes, anytime. Email hello@biddrophq.com and we'll cancel it. You keep access through the end of the period you already paid for. Payments aren't refunded.</p></details>
         <details><summary>How do I unsubscribe?</summary><p>Every email has an unsubscribe link at the bottom. One click and you're off the list.</p></details>
       </div>
     </div>
@@ -526,19 +613,19 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <p class="eyebrow">New bids every week</p>
       <h2>Bids don't wait. Neither should you.</h2>
       <p>Deadlines come fast, so don't delay.</p>
-      <p class="ask-note">Optional: tell us your trade and area so we can find more bids for work like yours.</p>
-      <div class="ask" role="group" aria-label="About you, optional">
-        <div class="ask-field"><label for="trade-bottom">Your trade</label><select id="trade-bottom" name="trade" form="form-bottom"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
-        <div class="ask-field"><label for="region-bottom">Where you work</label><select id="region-bottom" name="region" form="form-bottom"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
-        <div class="ask-field"><label for="found-bottom">How you found us</label><select id="found-bottom" name="found_us" form="form-bottom"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
-      </div>
       <form class="signup" id="form-bottom" novalidate>
         <label for="email-bottom" style="position:absolute;left:-9999px">Email address</label>
         <input id="email-bottom" type="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn" type="submit">Send me the bids</button>
       </form>
-      <p class="fine">Free. One email a week. Unsubscribe anytime.</p>
+      <p class="ask-note">Optional: tell us your trade and area so we can find more bids for work like yours.</p>
+      <div class="ask" role="group" aria-label="About you, optional">
+        <div class="ask-field"><label for="trade-bottom">Your trade</label><select id="trade-bottom" name="trade" form="form-bottom"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
+        <div class="ask-field"><label for="region-bottom">Where you work</label><select id="region-bottom" name="region" form="form-bottom"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
+        <div class="ask-field"><label for="found-bottom">How you found us</label><select id="found-bottom" name="found_us" form="form-bottom"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
+      </div>
+      <p class="fine">Free. One email a week. Unsubscribe anytime. <span class="next-issue" data-next-issue></span></p>
       <p class="form-note" id="note-bottom" role="status"></p>
     </div>
   </section>
@@ -555,6 +642,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <a href="https://www.facebook.com/profile.php?id=61596570377310" target="_blank" rel="noopener">Facebook</a>
       <a href="#" data-todo="linkedin">LinkedIn</a>
     </div>
+    <!-- Privacy policy and Terms links go here once those pages are approved (Termly / Rocket Lawyer). -->
     <p class="small">© 2026 BidDrop. BidDrop is an independent newsletter. Always confirm bid details, deadlines and requirements with the buying agency before you bid.</p>
   </div>
 </footer>
@@ -589,10 +677,10 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       var v = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = "Enter a full email address, like you@yourcompany.com."; return; }
       btn.disabled = true; note.textContent = "Signing you up...";
-      var extra = ["trade", "region", "found"].map(function (n) { return document.getElementById(n + "-" + k); });
-      var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value, trade: extra[0].value, region: extra[1].value, found_us: extra[2].value });
+      var extra = ["trade", "region", "found"].map(function (n) { return document.getElementById(n + "-" + k) || { value: "" }; });
+      var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value, trade: extra[0].value, region: extra[1].value, found_us: extra[2].value, ref: window.BD_REF || "" });
       fetch("https://script.google.com/macros/s/AKfycbwIzgp28nlVteSzqrsVmXLmYh0E6tta7MQrUqVhnCFL_Ymj0r1fYQUsi0YzqgajJQZURQ/exec", { method: "POST", mode: "no-cors", body: body })
-        .then(function () { note.textContent = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it)."; input.value = ""; extra.forEach(function (el) { el.value = ""; }); })
+        .then(function () { note.innerHTML = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it). Know another shop that should get this? <a href=\"#refer\">Get your referral link</a>."; input.value = ""; extra.forEach(function (el) { el.value = ""; }); })
         .catch(function () { note.textContent = "Something went wrong. Try again, or email hello@biddrophq.com."; })
         .then(function () { btn.disabled = false; });
     });
@@ -600,20 +688,59 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   (function () {
     if (new URLSearchParams(location.search).get("paid") === "1") {
       var note = document.getElementById("note-top");
-      note.textContent = "Thanks for upgrading! Your paid BidDrop starts with the next Tuesday issue. Watch your inbox for a welcome email, and reply to it with your trade and area so we can match bids to you.";
+      note.textContent = "Thanks for starting Plus! Your Plus issues start with the next Tuesday issue. Watch your inbox for a welcome email, and reply to it with your trade and area so we can match bids to you.";
       note.style.fontWeight = "700";
       document.getElementById("signup").scrollIntoView();
     }
   })();
   (function () {
-    var BIDS = [["East","Anderson","HVAC","2026-12-09",0],["East","Anderson","Painting & Flooring","2026-12-10",1],["East","Hamilton","Electrical","2027-01-08",0],["East","Hamilton","Electrical","2027-01-15",0],["East","Hamilton","Generator & Emergency Power","2026-12-08",1],["East","Hamilton","HVAC","2027-02-03",1],["East","Hamilton","Multi-trade","2026-12-17",0],["East","Hamilton","Roofing","2026-12-17",0],["East","Knox","Doors & Building Specialties","2026-12-22",0],["East","Knox","Generator & Emergency Power","2026-12-15",1],["East","Knox","Multi-trade","2026-12-15",0],["East","Knox","Multi-trade","2026-12-29",0],["East","Marion","Multi-trade","2026-12-16",0],["East","McMinn","Doors & Building Specialties","2026-12-16",0],["East","McMinn","Multi-trade","2026-12-08",0],["East","McMinn","Multi-trade","2026-12-16",0],["East","McMinn","Multi-trade","2026-12-16",0],["East","Morgan","HVAC","2026-12-30",0],["East","Rhea","Painting & Flooring","2026-12-24",0],["East","Sullivan","HVAC","2026-12-10",0],["East","Sullivan","Low-Voltage & Security","2026-12-09",0],["East","Sullivan","Multi-trade","2026-12-30",0],["East","Washington","Multi-trade","2026-12-17",0],["Middle","Davidson","Low-Voltage & Security","2026-12-18",0],["Middle","Montgomery","HVAC","2026-12-11",1],["Middle","Montgomery","Roofing","2026-12-09",0],["Middle","Moore","Electrical","2026-12-16",1],["Middle","Putnam","Roofing","2026-12-17",1],["Middle","Warren","Multi-trade","2026-12-17",0],["West","Fayette","Multi-trade","2026-12-21",0],["West","Hardeman","Roofing","2026-12-18",1],["West","Madison","Multi-trade","2026-12-16",0],["West","Shelby","HVAC","2026-12-16",0],["West","Shelby","HVAC","2026-12-16",1],["West","Shelby","Multi-trade","2026-12-16",0],["West","Weakley","Demolition & Abatement","2026-12-16",0],["West","Weakley","Multi-trade","2026-12-16",0],["West","Weakley","Multi-trade","2026-12-17",0]]; // [region, county, trade, due, isHigh]: counts only, no bid names
+    var BIDS = [["East","","HVAC","2026-12-09",0],["East","","Painting & Flooring","2026-12-10",1],["East","","Electrical","2027-01-08",0],["East","","Electrical","2027-01-15",0],["East","","Generator & Emergency Power","2026-12-08",1],["East","","HVAC","2027-02-03",1],["East","","Multi-trade","2026-12-17",0],["East","","Roofing","2026-12-17",0],["East","","Doors & Building Specialties","2026-12-22",0],["East","","Generator & Emergency Power","2026-12-15",1],["East","","Multi-trade","2026-12-15",0],["East","","Multi-trade","2026-12-29",0],["East","","Multi-trade","2026-12-16",0],["East","","Doors & Building Specialties","2026-12-16",0],["East","","Multi-trade","2026-12-08",0],["East","","Multi-trade","2026-12-16",0],["East","","Multi-trade","2026-12-16",0],["East","","HVAC","2026-12-30",0],["East","","Painting & Flooring","2026-12-24",0],["East","","HVAC","2026-12-10",0],["East","","Low-Voltage & Security","2026-12-09",0],["East","","Multi-trade","2026-12-30",0],["East","","Multi-trade","2026-12-17",0],["Middle","","Low-Voltage & Security","2026-12-18",0],["Middle","","HVAC","2026-12-11",1],["Middle","","Roofing","2026-12-09",0],["Middle","","Electrical","2026-12-16",1],["Middle","","Roofing","2026-12-17",1],["Middle","","Multi-trade","2026-12-17",0],["West","","Multi-trade","2026-12-21",0],["West","","Roofing","2026-12-18",1],["West","","Multi-trade","2026-12-16",0],["West","","HVAC","2026-12-16",0],["West","","HVAC","2026-12-16",1],["West","","Multi-trade","2026-12-16",0],["West","","Demolition & Abatement","2026-12-16",0],["West","","Multi-trade","2026-12-16",0],["West","","Multi-trade","2026-12-17",0]]; // [region, "", trade, due, isHigh]: counts only, no counties or bid names (free-content rule)
     var UPDATED = "2026-12-07";
+    var TODAY = (function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
+    BIDS = BIDS.filter(function (b) { return b[3] >= TODAY; });
+    (function () {
+      var wk = new Date(); wk.setDate(wk.getDate() + 7);
+      var WEEK = wk.getFullYear() + "-" + ("0" + (wk.getMonth() + 1)).slice(-2) + "-" + ("0" + wk.getDate()).slice(-2);
+      var soon = BIDS.filter(function (b) { return b[3] <= WEEK; });
+      if (soon.length) {
+        document.getElementById("closing-n").textContent = soon.length;
+        document.getElementById("closing-text").textContent = (soon.length === 1 ? "bid closes" : "bids close") + " in the next 7 days, so don't wait.";
+        document.getElementById("closing").hidden = false;
+      }
+      var trades = {}; BIDS.forEach(function (b) { trades[b[2]] = 1; });
+      var so = document.querySelector('[data-stat="open"]'), st = document.querySelector('[data-stat="trades"]');
+      if (so) so.textContent = BIDS.length; if (st) st.textContent = Object.keys(trades).length;
+      var high = BIDS.filter(function (b) { return b[4]; }).sort(function (a, b) { return a[3] < b[3] ? -1 : 1; }).slice(0, 6);
+      var g = document.getElementById("teaser-grid");
+      if (g && high.length) {
+        high.forEach(function (b) {
+          var c = document.createElement("article"); c.className = "teaser";
+          c.innerHTML = '<span class="lock">Rated High &middot; Plus only</span><b></b><span></span><div class="blur" aria-hidden="true"><i></i><i></i><i></i></div>';
+          c.querySelector("b").textContent = b[2]; c.querySelector("span:not(.lock)").textContent = (b[0] === "Statewide" ? "Statewide" : b[0] + " Tennessee");
+          g.appendChild(c);
+        });
+        document.getElementById("teasers").hidden = false;
+      }
+    })();
+    (function () {
+      var box = document.getElementById("board-slips"); if (!box) return;
+      var mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], seen = {};
+      BIDS.filter(function (b) { return !b[4]; }).sort(function (a, b) { return a[3] < b[3] ? -1 : 1; })
+        .filter(function (b) { if (seen[b[2]]) return false; seen[b[2]] = 1; return true; }).slice(0, 3)
+        .forEach(function (b) {
+          var d = b[3].split("-"), a = document.createElement("article"); a.className = "slip";
+          a.innerHTML = '<div class="stub"><span class="mon"></span><span class="day"></span></div><div class="body"><h3 class="title"></h3><div class="meta"><span class="tag zone"></span></div></div>';
+          a.querySelector(".mon").textContent = mons[+d[1] - 1]; a.querySelector(".day").textContent = +d[2];
+          a.querySelector(".title").textContent = b[2]; a.querySelector(".zone").textContent = (b[0] === "Statewide" ? "Statewide" : b[0] + " TN");
+          box.appendChild(a);
+        });
+    })();
     var el = function (id) { return document.getElementById(id); };
     var state = {};
     var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     function fmt(iso) { var p = iso.split("-"); return months[+p[1] - 1] + " " + (+p[2]); }
     el("ex-updated").textContent = fmt(UPDATED);
-    function match(b) { return (!state.region || state.region === "*" || b[0] === state.region) && (!state.county || state.county === "*" || b[1] === state.county) && (!state.trade || state.trade === "*" || b[2] === state.trade); }
+    function match(b) { return (!state.region || state.region === "*" || b[0] === state.region) && (!state.trade || state.trade === "*" || b[2] === state.trade); }
     function group(list, idx) { var m = {}; list.forEach(function (b) { m[b[idx]] = (m[b[idx]] || 0) + 1; }); return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
     function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
     function tile(label, sub, pct, onClick, cls) {
@@ -627,7 +754,6 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       var c = el("ex-crumbs"); c.innerHTML = "";
       var steps = [["All of Tennessee", state.region ? {} : { region: "*" }]];
       if (state.region && state.region !== "*") steps.push([state.region + " TN", { region: state.region }]);
-      if (state.county) steps.push([state.county === "*" ? "All counties" : state.county + " County", { region: state.region, county: state.county }]);
       if (state.trade) steps.push([state.trade === "*" ? "All trades" : state.trade, null]);
       steps.forEach(function (s) { var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button"; b.textContent = s[0]; b.addEventListener("click", function () { if (!s[1]) return; state = Object.assign({}, s[1]); render(); }); li.appendChild(b); c.appendChild(li); });
     }
@@ -639,14 +765,9 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         step.textContent = "1. Pick your part of the state";
         rows = group(list, 0); rows.forEach(function (r) { max = Math.max(max, r[1]); });
         grid.appendChild(tile("All of Tennessee", plural(list.length, "open bid"), null, function () { state.region = "*"; render(); }, "all"));
-        ["West", "Middle", "East"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
-      } else if (!state.county) {
-        step.textContent = "2. Pick your county";
-        grid.appendChild(tile("All counties", plural(list.length, "open bid"), null, function () { state.county = "*"; render(); }, "all"));
-        rows = group(list, 1); rows.forEach(function (r) { max = Math.max(max, r[1]); });
-        rows.forEach(function (r) { grid.appendChild(tile(r[0] + " County", plural(r[1], "open bid"), Math.round(r[1] / max * 100), function () { state.county = r[0]; render(); })); });
+        ["West", "", "East"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
       } else if (!state.trade) {
-        step.textContent = "3. Pick your trade";
+        step.textContent = "2. Pick your trade";
         grid.appendChild(tile("All trades", plural(list.length, "open bid"), null, function () { state.trade = "*"; render(); }, "all"));
         rows = group(list, 2); rows.forEach(function (r) { max = Math.max(max, r[1]); });
         rows.forEach(function (r) { grid.appendChild(tile(r[0], plural(r[1], "open bid"), Math.round(r[1] / max * 100), function () { state.trade = r[0]; render(); })); });
@@ -660,6 +781,13 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     }
     el("ex-reset").addEventListener("click", function () { state = {}; render(); el("explore").scrollIntoView({ behavior: "smooth" }); });
     render();
+  })();
+  (function () {
+    var now = new Date(), et = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+    var add = (2 - et.getDay() + 7) % 7; if (add === 0 && et.getHours() >= 7) add = 7;
+    var d = new Date(et); d.setDate(et.getDate() + add);
+    var txt = "Next issue: " + d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + ", 7 AM ET.";
+    document.querySelectorAll("[data-next-issue]").forEach(function (el) { el.textContent = txt; });
   })();
   (function () {
     var btn = document.getElementById("trade-more"); if (!btn) return;
@@ -686,6 +814,38 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       var t = e.target.closest && e.target.closest(".ex-tile");
       if (t) { var b = t.querySelector("b"); posthog.capture("explorer_tile_clicked", { tile: b ? b.textContent : "" }); }
     }, true);
+  })();
+
+  (function () {
+    var ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase();
+    try { if (/^[a-f0-9]{8}$/.test(ref)) sessionStorage.setItem("bd_ref", ref); else ref = sessionStorage.getItem("bd_ref") || ""; } catch (e) { if (!/^[a-f0-9]{8}$/.test(ref)) ref = ""; }
+    window.BD_REF = ref;
+    var form = document.getElementById("refer-form"), note = document.getElementById("refer-note"), out = document.getElementById("refer-out"), link = "";
+    function code(email) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(email)).then(function (buf) {
+        return Array.prototype.slice.call(new Uint8Array(buf), 0, 4).map(function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      });
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = document.getElementById("refer-email").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = "Enter the full email address you signed up with."; return; }
+      if (!window.crypto || !crypto.subtle) { note.textContent = "Your browser can't make the link. Email hello@biddrophq.com and we'll send it."; return; }
+      code(v).then(function (c) {
+        link = "https://biddrophq.com/?ref=" + c;
+        document.getElementById("refer-link").textContent = link;
+        var msg = "Free weekly list of TN public bids for small trade shops, plus a free bid-site guide. Use my link: " + link;
+        document.getElementById("refer-sms").href = "sms:?&body=" + encodeURIComponent(msg);
+        document.getElementById("refer-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
+        out.hidden = false; note.textContent = "Here's your link. Share it with other contractors.";
+        if (window.posthog) posthog.capture("referral_link_created");
+      });
+    });
+    document.getElementById("refer-copy").addEventListener("click", function () {
+      var done = function () { note.textContent = "Link copied."; };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { note.textContent = "Press and hold the link to copy it."; });
+      else note.textContent = "Press and hold the link to copy it.";
+    });
   })();
 </script>
 
