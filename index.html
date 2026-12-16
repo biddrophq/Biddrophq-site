@@ -348,6 +348,9 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .closed-ex .closed-foot { margin: 12px 0 0; font-weight: 700; }
 @media (max-width: 520px) { .closed-ex dl { grid-template-columns: 1fr; } .closed-ex dd { margin-bottom: 6px; } }
 
+.refer-bar { background: var(--orange); color: var(--navy); text-align: center; font-size: 15px; line-height: 1.35; padding: 9px 16px; }
+.refer-bar a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.refer-bar a:hover { color: #000; }
 .refer-strip { background: #FFF4EA; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 18px; }
 .refer-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .refer-strip p { margin: 0; font-size: 17px; }
@@ -362,6 +365,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     <text x="32" y="41.5" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="27" fill="#fafafa">B</text>
   </symbol>
 </svg>
+
+<div class="refer-bar"><b>Refer a contractor, earn free Plus.</b> 1 referral = 2 weeks free, up to 3 months. <a href="#refer">Get your link</a></div>
 
 <header class="site-head">
   <div class="wrap">
@@ -680,7 +685,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       var extra = ["trade", "region", "found"].map(function (n) { return document.getElementById(n + "-" + k) || { value: "" }; });
       var body = new URLSearchParams({ email: v, website: form.querySelector('input[name="website"]').value, trade: extra[0].value, region: extra[1].value, found_us: extra[2].value, ref: window.BD_REF || "" });
       fetch("https://script.google.com/macros/s/AKfycbwIzgp28nlVteSzqrsVmXLmYh0E6tta7MQrUqVhnCFL_Ymj0r1fYQUsi0YzqgajJQZURQ/exec", { method: "POST", mode: "no-cors", body: body })
-        .then(function () { note.innerHTML = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it). Know another shop that should get this? <a href=\"#refer\">Get your referral link</a>."; input.value = ""; extra.forEach(function (el) { el.value = ""; }); })
+        .then(function () { note.innerHTML = "You're in. Check your inbox for the free guide and checklist (look in Promotions or Spam if you don't see it). Want free Plus? Every contractor you refer earns you Plus time (1 referral = 2 weeks free). <a href=\"#refer\">Get your referral link</a>."; input.value = ""; extra.forEach(function (el) { el.value = ""; }); })
         .catch(function () { note.textContent = "Something went wrong. Try again, or email hello@biddrophq.com."; })
         .then(function () { btn.disabled = false; });
     });
@@ -688,7 +693,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   (function () {
     if (new URLSearchParams(location.search).get("paid") === "1") {
       var note = document.getElementById("note-top");
-      note.textContent = "Thanks for starting Plus! Your Plus issues start with the next Tuesday issue. Watch your inbox for a welcome email, and reply to it with your trade and area so we can match bids to you.";
+      note.textContent = "Thanks for starting Plus! Your Plus issues start with the next Tuesday issue. Watch your inbox for a welcome email, and reply to it with your trade and area so we can match bids to you. Know another shop? Each referral earns you more free Plus time (see Refer a contractor below).";
       note.style.fontWeight = "700";
       document.getElementById("signup").scrollIntoView();
     }
