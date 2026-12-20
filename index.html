@@ -770,7 +770,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         step.textContent = "1. Pick your part of the state";
         rows = group(list, 0); rows.forEach(function (r) { max = Math.max(max, r[1]); });
         grid.appendChild(tile("All of Tennessee", plural(list.length, "open bid"), null, function () { state.region = "*"; render(); }, "all"));
-        ["West", "", "East"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
+        ["West", "Middle", "East"].forEach(function (rg) { var n = (rows.filter(function (r) { return r[0] === rg; })[0] || [0, 0])[1]; grid.appendChild(tile(rg + " Tennessee", plural(n, "open bid"), Math.round(n / max * 100), function () { state.region = rg; render(); })); });
       } else if (!state.trade) {
         step.textContent = "2. Pick your trade";
         grid.appendChild(tile("All trades", plural(list.length, "open bid"), null, function () { state.trade = "*"; render(); }, "all"));
