@@ -354,6 +354,22 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .refer-strip { background: #FFF4EA; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 18px; }
 .refer-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .refer-strip p { margin: 0; font-size: 17px; }
+
+/* Welcome page, shown after Plus checkout (?paid=1) in place of the sign-up homepage */
+.welcome { display: none; }
+.is-welcome .welcome { display: block; }
+.is-welcome main > *:not(.welcome):not(#refer):not(#faq), .is-welcome .refer-bar, .is-welcome .cta-head, .is-welcome .menu-btn { display: none !important; }
+.welcome .wrap { display: block; }
+.welcome h1:focus { outline: none; }
+.welcome h1 { font-size: clamp(40px, 6.4vw, 76px); }
+.welcome .lede { margin-bottom: 32px; }
+.next-steps { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.next-steps li { background: var(--card); color: var(--ink); border-radius: 14px; padding: 22px; }
+.next-steps h2 { font-size: 26px; margin: 8px 0; }
+.next-steps p { color: var(--muted); font-size: 16px; }
+.next-steps .when { font: 600 12px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #b4560c; }
+.welcome .fine a { color: var(--on-navy); }
+@media (max-width: 800px) { .next-steps { grid-template-columns: 1fr; gap: 12px; } .next-steps li { padding: 18px; } .welcome .lede { margin-bottom: 24px; } }
 </style>
 </head>
 <body>
@@ -392,6 +408,20 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 </header>
 
 <main id="top">
+  <section class="hero welcome" id="welcome" aria-labelledby="welcome-title">
+    <div class="wrap">
+      <p class="eyebrow">Your trial is active</p>
+      <h1 id="welcome-title" tabindex="-1">Welcome to <em>BidDrop Plus.</em></h1>
+      <p class="lede">Your first full bid list is on its way to your inbox.</p>
+      <ol class="next-steps">
+        <li><p class="when">In the next 15 minutes</p><h2>Open your list</h2><p>It comes from hello@biddrophq.com with every open Tennessee bid we track: buyer, scope, deadline and where to get the plans.</p></li>
+        <li><p class="when">When the welcome email lands</p><h2>Tell us your trade</h2><p>Reply with your trade and the counties you work in, and we'll point out the bids that fit you best.</p></li>
+        <li><p class="when">Every Tuesday, 7 AM ET</p><h2>Get the fresh list</h2><p>New bids, updated deadlines and the week's top picks. <span data-next-issue></span></p></li>
+      </ol>
+      <a class="btn" href="https://billing.stripe.com/p/login/9B600k2lwebs4f92d32oE00">Manage your plan</a>
+      <p class="fine" style="margin-top:16px">Can't find the email? Look in Promotions or Spam, or write to hello@biddrophq.com.</p>
+    </div>
+  </section>
   <section class="hero" id="signup">
     <div class="wrap">
       <div class="hero-copy">
@@ -691,11 +721,22 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     });
   });
   (function () {
-    if (new URLSearchParams(location.search).get("paid") === "1") {
-      var note = document.getElementById("note-top");
-      note.textContent = "Thanks for starting Plus! Your Plus issues start with the next Tuesday issue. Watch your inbox for a welcome email, and reply to it with your trade and area so we can match bids to you. Know another shop? Each referral earns you more free Plus time (see Refer a contractor below).";
-      note.style.fontWeight = "700";
-      document.getElementById("signup").scrollIntoView();
+    // After Plus checkout, show the welcome page. For the 14-day trial, this device's Plus card links to the billing page.
+    var KEY = "bd_plus_since", DAYS = 14, since = 0;
+    var justJoined = new URLSearchParams(location.search).get("paid") === "1";
+    try { since = +localStorage.getItem(KEY) || 0; if (justJoined && Date.now() - since > DAYS * 864e5) { since = Date.now(); localStorage.setItem(KEY, since); } } catch (e) { if (justJoined) since = Date.now(); }
+    if (justJoined) {
+      document.documentElement.classList.add("is-welcome");
+      document.title = "Welcome to BidDrop Plus";
+      document.getElementById("welcome-title").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      document.querySelectorAll('.brand[href="#top"]').forEach(function (a) { a.href = "/"; });
+    }
+    if (since && Date.now() - since < DAYS * 864e5) {
+      var card = document.getElementById("plan-plus"), a = card.querySelector("[data-checkout]");
+      a.removeAttribute("data-checkout"); a.href = "https://billing.stripe.com/p/login/9B600k2lwebs4f92d32oE00"; a.textContent = "Manage your plan";
+      card.querySelector(".badge").textContent = "Your plan";
+      card.querySelector(".trial-note").textContent = "Your Plus trial is active. Add a card anytime before day 15 to keep Plus.";
     }
   })();
   (function () {
