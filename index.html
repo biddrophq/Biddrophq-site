@@ -15,8 +15,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BidDrop: open Tennessee public bids, in your inbox every week. Free email every Tuesday.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F57D22'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23021631'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Arial' font-weight='900' font-size='27' fill='%23fafafa'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E47220'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23081D3B'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Arial' font-weight='900' font-size='27' fill='%23fafafa'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://biddrophq.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://biddrophq.com/#organization","name":"BidDrop","url":"https://biddrophq.com/","logo":"https://biddrophq.com/img/logo.png","email":"hello@biddrophq.com","sameAs":["https://www.facebook.com/profile.php?id=61596570377310","https://www.instagram.com/biddrophq","https://www.linkedin.com/company/biddrophq"]},{"@type":"WebSite","@id":"https://biddrophq.com/#website","name":"BidDrop","url":"https://biddrophq.com/","publisher":{"@id":"https://biddrophq.com/#organization"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
@@ -24,10 +25,10 @@
 /* Layout: a bid board. Navy brand bands (hero, final call) bracket light "paper" sections;
    bids are shown as notice slips with a due-date stub, the way a contractor scans a bid list. */
 :root {
-  --navy: #021631;
-  --navy-2: #0b2548;
+  --navy: #081D3B;
+  --navy-2: #102a52;
   --navy-line: #1d3a63;
-  --orange: #F57D22;
+  --orange: #E47220;
   --orange-hi: #ff9142;
   --paper: #f4f6f9;
   --card: #ffffff;
@@ -73,7 +74,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu-btn[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
 .menu-btn[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-.menu-panel { background: var(--navy-2); border-top: 1px solid var(--navy-line); box-shadow: 0 18px 30px rgba(2,22,49,.35); max-height: calc(100vh - 70px); overflow-y: auto; }
+.menu-panel { background: var(--navy-2); border-top: 1px solid var(--navy-line); box-shadow: 0 18px 30px rgba(8,29,59,.35); max-height: calc(100vh - 70px); overflow-y: auto; }
 .menu-list { list-style: none; margin: 0; padding: 16px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
 .menu-list a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; text-decoration: none; color: var(--on-navy); }
 .menu-list a:hover { background: var(--navy); }
@@ -109,11 +110,11 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 
 /* Hero */
 .hero { background: var(--navy) url("img/hero-tools.jpg") right center / cover no-repeat; color: var(--on-navy); position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(2,22,49,.96) 0%, rgba(2,22,49,.85) 45%, rgba(2,22,49,.35) 100%); pointer-events: none; }
-@media (max-width: 900px) { .hero { background-image: url("img/hero-tools-960.jpg"); background-position: 85% center; } .hero::after { background: linear-gradient(180deg, rgba(2,22,49,.70) 0%, rgba(2,22,49,.88) 100%); } }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8,29,59,.96) 0%, rgba(8,29,59,.85) 45%, rgba(8,29,59,.35) 100%); pointer-events: none; }
+@media (max-width: 900px) { .hero { background-image: url("img/hero-tools-960.jpg"); background-position: 85% center; } .hero::after { background: linear-gradient(180deg, rgba(8,29,59,.70) 0%, rgba(8,29,59,.88) 100%); } }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding-block: 72px 80px; }
-.hero h1 { font-size: clamp(44px, 7vw, 84px); margin: 16px 0 20px; }
-.hero h1 em { font-style: normal; color: var(--orange); }
+.hero h1, .welcome h2 { font-size: clamp(44px, 7vw, 84px); margin: 16px 0 20px; }
+.hero h1 em, .welcome h2 em { font-style: normal; color: var(--orange); }
 .hero h1 .h1-line { display: block; }
 .hero .lede { font-size: 19px; color: var(--on-navy-muted); max-width: 34em; margin-bottom: 28px; }
 .hero-copy { display: flex; flex-direction: column; min-width: 0; }
@@ -124,7 +125,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .board { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-navy-muted); }
 .slip { display: grid; grid-template-columns: 96px 1fr; background: var(--card); color: var(--ink); border-radius: 12px; overflow: hidden; }
-.slip .stub { background: var(--orange); color: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 6px; text-align: center; border-right: 2px dashed rgba(2,22,49,.35); }
+.slip .stub { background: var(--orange); color: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 6px; text-align: center; border-right: 2px dashed rgba(8,29,59,.35); }
 .stub .mon { font: 600 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .stub .day { font: 900 38px/1 var(--font-display); font-stretch: 75%; margin: 2px 0; }
 .stub .time { font: 600 12px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -282,6 +283,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .bonus { font-size: 15px; color: var(--on-navy); margin: 14px 0 4px; }
 .bonus b { color: var(--orange); }
 .next-issue { font: 600 13px/1.3 var(--font-mono); letter-spacing: .04em; color: var(--on-navy-muted); }
+.est-note { font-size: 13px; line-height: 1.45; color: var(--on-navy-muted); }
 .board-foot { text-align: right; }
 .board-foot a { color: var(--orange-hi); font-weight: 700; font-size: 15px; }
 .closing { background: var(--orange); color: var(--navy); }
@@ -366,12 +368,12 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .is-welcome .welcome { display: block; }
 .is-welcome main > *:not(.welcome):not(#refer):not(#faq), .is-welcome .refer-bar, .is-welcome .cta-head, .is-welcome .menu-btn { display: none !important; }
 .welcome .wrap { display: block; }
-.welcome h1:focus { outline: none; }
-.welcome h1 { font-size: clamp(40px, 6.4vw, 76px); }
+.welcome h2:focus { outline: none; }
+.welcome h2 { font-size: clamp(40px, 6.4vw, 76px); }
 .welcome .lede { margin-bottom: 32px; }
 .next-steps { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .next-steps li { background: var(--card); color: var(--ink); border-radius: 14px; padding: 22px; }
-.next-steps h2 { font-size: 26px; margin: 8px 0; }
+.next-steps h3 { font-size: 26px; margin: 8px 0; }
 .next-steps p { color: var(--muted); font-size: 16px; }
 .next-steps .when { font: 600 12px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #b4560c; }
 .welcome .fine a { color: var(--on-navy); }
@@ -382,8 +384,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="14" fill="#F57D22"/>
-    <circle cx="32" cy="32" r="19" fill="#021631"/>
+    <rect width="64" height="64" rx="14" fill="#E47220"/>
+    <circle cx="32" cy="32" r="19" fill="#081D3B"/>
     <text x="32" y="41.5" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="27" fill="#fafafa">B</text>
   </symbol>
 </svg>
@@ -417,12 +419,12 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   <section class="hero welcome" id="welcome" aria-labelledby="welcome-title">
     <div class="wrap">
       <p class="eyebrow">Your trial is active</p>
-      <h1 id="welcome-title" tabindex="-1">Welcome to <em>BidDrop Plus.</em></h1>
+      <h2 id="welcome-title" tabindex="-1">Welcome to <em>BidDrop Plus.</em></h2>
       <p class="lede">Your first full bid list is on its way to your inbox.</p>
       <ol class="next-steps">
-        <li><p class="when">In the next 15 minutes</p><h2>Open your list</h2><p>It comes from hello@biddrophq.com with every open Tennessee bid we track: buyer, scope, deadline and where to get the plans.</p></li>
-        <li><p class="when">When the welcome email lands</p><h2>Tell us your trade</h2><p>Reply with your trade and the counties you work in, and we'll point out the bids that fit you best.</p></li>
-        <li><p class="when">Every Tuesday, 7 AM ET</p><h2>Get the fresh list</h2><p>New bids, updated deadlines and the week's Top Picks. <span data-next-issue></span></p></li>
+        <li><p class="when">In the next 15 minutes</p><h3>Open your list</h3><p>It comes from hello@biddrophq.com with every open Tennessee bid we track: buyer, scope, deadline and where to get the plans.</p></li>
+        <li><p class="when">When the welcome email lands</p><h3>Tell us your trade</h3><p>Reply with your trade and the counties you work in, and we'll point out the bids that fit you best.</p></li>
+        <li><p class="when">Every Tuesday, 7 AM ET</p><h3>Get the fresh list</h3><p>New bids, updated deadlines and the week's Top Picks. <span data-next-issue></span></p></li>
       </ol>
       <a class="btn" href="https://billing.stripe.com/p/login/9B600k2lwebs4f92d32oE00">Manage your plan</a>
       <p class="fine" style="margin-top:16px">Can't find the email? Look in Promotions or Spam, or write to hello@biddrophq.com.</p>
@@ -442,7 +444,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         </form>
         <p class="ask-note">Optional: tell us your trade and area so we can find more bids for work like yours.</p>
         <div class="ask" role="group" aria-label="About you, optional">
-          <div class="ask-field"><label for="trade-top">Your trade</label><select id="trade-top" name="trade" form="form-top"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
+          <div class="ask-field"><label for="trade-top">Your trade</label><select id="trade-top" name="trade" form="form-top"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Grounds &amp; landscaping</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
           <div class="ask-field"><label for="region-top">Where you work</label><select id="region-top" name="region" form="form-top"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
           <div class="ask-field"><label for="found-top">How you found us</label><select id="found-top" name="found_us" form="form-top"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="google">Google search</option><option value="linkedin">LinkedIn</option><option value="instagram">Instagram</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
         </div>
@@ -454,6 +456,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       <div class="board" aria-label="Open bids from this week's list">
         <div class="board-head"><span>Open this week</span><span>Due date</span></div>
         <div id="board-slips"></div>
+        <p class="est-note" id="est-note" hidden>"Est." values are BidDrop's rough size estimates, not the buyer's numbers. Always confirm the scope in the bid documents.</p>
         <p class="board-foot"><a href="#paid">See every bid, with full details, in Plus &rarr;</a></p>
       </div>
     </div>
@@ -537,7 +540,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         <div>
           <h3 style="font-size:30px;margin-bottom:14px">Built for small trade contractors.</h3>
           <ul class="trades" aria-label="Trades we cover">
-          <li>Roofing</li><li>HVAC</li><li>Electrical</li><li>Plumbing</li><li>Painting</li><li class="trade-extra">Fire protection</li><li class="trade-extra">Low-voltage &amp; security</li><li class="trade-extra">Generators</li><li class="trade-extra">Doors &amp; hardware</li><li class="trade-extra">Glass &amp; storefronts</li><li class="trade-extra">Flooring</li><li class="trade-extra">Concrete &amp; paving</li><li class="trade-extra">Masonry</li><li class="trade-extra">Fencing &amp; gates</li><li class="trade-extra">Landscaping &amp; grounds</li><li class="trade-extra">Site work &amp; excavation</li><li class="trade-extra">Demolition &amp; abatement</li><li class="trade-extra">Janitorial</li><li class="trade-extra">Repairs &amp; maintenance</li><li class="trade-more-wrap"><button type="button" class="trade-more" id="trade-more" aria-expanded="false">+14 more</button></li>
+          <li>Roofing</li><li>HVAC</li><li>Electrical</li><li>Plumbing</li><li>Painting</li><li class="trade-extra">Fire protection</li><li class="trade-extra">Low-voltage &amp; security</li><li class="trade-extra">Generators</li><li class="trade-extra">Doors &amp; hardware</li><li class="trade-extra">Glass &amp; storefronts</li><li class="trade-extra">Flooring</li><li class="trade-extra">Concrete &amp; paving</li><li class="trade-extra">Masonry</li><li class="trade-extra">Fencing &amp; gates</li><li class="trade-extra">Grounds &amp; landscaping</li><li class="trade-extra">Site work &amp; excavation</li><li class="trade-extra">Demolition &amp; abatement</li><li class="trade-extra">Janitorial</li><li class="trade-extra">Repairs &amp; maintenance</li><li class="trade-more-wrap"><button type="button" class="trade-more" id="trade-more" aria-expanded="false">+14 more</button></li>
         </ul>
         </div>
         <div class="prose">
@@ -661,7 +664,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
       </form>
       <p class="ask-note">Optional: tell us your trade and area so we can find more bids for work like yours.</p>
       <div class="ask" role="group" aria-label="About you, optional">
-        <div class="ask-field"><label for="trade-bottom">Your trade</label><select id="trade-bottom" name="trade" form="form-bottom"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Landscaping &amp; grounds</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
+        <div class="ask-field"><label for="trade-bottom">Your trade</label><select id="trade-bottom" name="trade" form="form-bottom"><option value="">Choose one</option><option value="Roofing">Roofing</option><option value="HVAC">HVAC</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Painting">Painting</option><option value="Fire protection">Fire protection</option><option value="Low-voltage &amp; security">Low-voltage &amp; security</option><option value="Generators">Generators</option><option value="Doors &amp; hardware">Doors &amp; hardware</option><option value="Glass &amp; storefronts">Glass &amp; storefronts</option><option value="Flooring">Flooring</option><option value="Concrete &amp; paving">Concrete &amp; paving</option><option value="Masonry">Masonry</option><option value="Fencing &amp; gates">Fencing &amp; gates</option><option value="Landscaping &amp; grounds">Grounds &amp; landscaping</option><option value="Site work &amp; excavation">Site work &amp; excavation</option><option value="Demolition &amp; abatement">Demolition &amp; abatement</option><option value="Janitorial">Janitorial</option><option value="Repairs &amp; maintenance">Repairs &amp; maintenance</option><option value="Other">Other</option></select></div>
         <div class="ask-field"><label for="region-bottom">Where you work</label><select id="region-bottom" name="region" form="form-bottom"><option value="">Choose one</option><option value="West">West Tennessee</option><option value="Middle">Middle Tennessee</option><option value="East">East Tennessee</option><option value="Statewide">All of Tennessee</option></select></div>
         <div class="ask-field"><label for="found-bottom">How you found us</label><select id="found-bottom" name="found_us" form="form-bottom"><option value="">Choose one</option><option value="facebook_group">Facebook group</option><option value="facebook_page">Facebook Page</option><option value="google">Google search</option><option value="linkedin">LinkedIn</option><option value="instagram">Instagram</option><option value="friend">A friend</option><option value="other">Other</option></select></div>
       </div>
@@ -746,9 +749,12 @@ main [id], footer[id] { scroll-margin-top: 80px; }
   })();
   (function () {
     var BIDS = [["East","","Electrical","2027-01-08",0],["East","","Electrical","2027-01-15",0],["East","","Electrical","2027-01-28",0],["East","","Grounds & Landscaping","2026-12-30",0],["East","","Grounds & Landscaping","2027-01-06",0],["East","","HVAC","2027-02-03",1],["East","","Low-Voltage & Security","2027-01-05",0],["East","","Multi-trade","2026-12-29",0],["East","","Multi-trade","2027-01-05",0],["East","","Multi-trade","2027-01-29",0],["Middle","","Fire Protection","2026-12-29",0],["West","","Multi-trade","2027-01-05",0],["West","","Multi-trade","2027-01-11",0]]; // [region, "", trade, due, isHigh]: counts only, no counties or bid names (free-content rule)
+    var VALUES = {"East|HVAC|2027-02-03":"$250K–$1M","East|Electrical|2027-01-08":"$250K–$1M","East|Electrical|2027-01-15":"$250K–$1M","East|Multi-trade|2026-12-29":"$50K–$150K","Middle|Fire Protection|2026-12-29":"$100K–$300K","East|Grounds & Landscaping|2026-12-30":"under $25K","East|Grounds & Landscaping|2027-01-06":"$25K–$75K","West|Multi-trade|2027-01-05":"$25K–$75K","West|Multi-trade|2027-01-11":"$25K–$75K","East|Multi-trade|2027-01-29":"$25K–$75K","East|Electrical|2027-01-28":"$250K–$1M"}; // BidDrop size estimate by region|trade|due, from tracker column V. No entry = no value shown.
     var UPDATED = "2026-12-24";
     var TODAY = (function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
     BIDS = BIDS.filter(function (b) { return b[3] >= TODAY; });
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    function est(b) { var v = VALUES[b[0] + "|" + b[2] + "|" + b[3]]; if (!v) return ""; document.getElementById("est-note").hidden = false; return "Est. " + v.replace("–", "\u2060–\u2060"); }
     (function () {
       var wk = new Date(); wk.setDate(wk.getDate() + 7);
       var WEEK = wk.getFullYear() + "-" + ("0" + (wk.getMonth() + 1)).slice(-2) + "-" + ("0" + wk.getDate()).slice(-2);
@@ -767,7 +773,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         high.forEach(function (b) {
           var c = document.createElement("article"); c.className = "teaser";
           c.innerHTML = '<span class="lock">Top Pick &middot; Plus only</span><b></b><span></span><div class="blur" aria-hidden="true"><i></i><i></i><i></i></div>';
-          c.querySelector("b").textContent = b[2]; c.querySelector("span:not(.lock)").textContent = (b[0] === "Statewide" ? "Statewide" : b[0] + " Tennessee");
+          c.querySelector("b").textContent = b[2]; c.querySelector("span:not(.lock)").textContent = [b[0] === "Statewide" ? "Statewide" : b[0] + " Tennessee", est(b), "Due " + fmt(b[3])].filter(Boolean).join(" · ");
           g.appendChild(c);
         });
         document.getElementById("teasers").hidden = false;
@@ -780,15 +786,15 @@ main [id], footer[id] { scroll-margin-top: 80px; }
         .filter(function (b) { if (seen[b[2]]) return false; seen[b[2]] = 1; return true; }).slice(0, 3)
         .forEach(function (b) {
           var d = b[3].split("-"), a = document.createElement("article"); a.className = "slip";
-          a.innerHTML = '<div class="stub"><span class="mon"></span><span class="day"></span></div><div class="body"><h3 class="title"></h3><div class="meta"><span class="tag zone"></span></div></div>';
+          a.innerHTML = '<div class="stub"><span class="mon"></span><span class="day"></span></div><div class="body"><h3 class="title"></h3><div class="meta"><span class="tag zone"></span><span class="tag val"></span></div></div>';
           a.querySelector(".mon").textContent = mons[+d[1] - 1]; a.querySelector(".day").textContent = +d[2];
           a.querySelector(".title").textContent = b[2]; a.querySelector(".zone").textContent = (b[0] === "Statewide" ? "Statewide" : b[0] + " TN");
+          var v = a.querySelector(".val"); if (est(b)) v.textContent = est(b); else v.remove();
           box.appendChild(a);
         });
     })();
     var el = function (id) { return document.getElementById(id); };
     var state = {};
-    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     function fmt(iso) { var p = iso.split("-"); return months[+p[1] - 1] + " " + (+p[2]); }
     el("ex-updated").textContent = fmt(UPDATED);
     function match(b) { return (!state.region || state.region === "*" || b[0] === state.region) && (!state.trade || state.trade === "*" || b[2] === state.trade); }
