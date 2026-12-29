@@ -141,6 +141,8 @@ main [id], footer[id] { scroll-margin-top: 80px; }
 .sources .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-block: 18px; font: 600 14px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
 .sources strong { color: var(--on-navy); font-weight: 600; }
 .sources span { display: inline-flex; align-items: center; gap: 10px; }
+.sources .sources-link { color: var(--orange-hi); text-decoration: none; text-transform: none; letter-spacing: 0; font: 700 15px/1.3 var(--font-body); }
+.sources .sources-link:hover { color: var(--on-navy); }
 .sources span::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); }
 
 /* Sections */
@@ -406,6 +408,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     <div class="wrap">
       <ul class="menu-list">
         <li><a href="#explore"><b>Open bids</b><span>See what's open by region and trade</span></a></li>
+        <li><a href="/tennessee-bid-websites/"><b>Where bids get posted</b><span>The 15 Tennessee bid websites we check</span></a></li>
         <li><a href="#how"><b>How it works</b><span>We dig, we pick, you bid</span></a></li>
         <li><a href="#paid"><b>Plans</b><span>Plus and Free</span></a></li>
         <li><a href="#refer"><b>Refer a contractor</b><span>Earn free Plus time</span></a></li>
@@ -466,6 +469,7 @@ main [id], footer[id] { scroll-margin-top: 80px; }
     <div class="wrap">
       <strong>We check every week:</strong>
       <span>State of Tennessee</span><span>Cities</span><span>Counties</span><span>Colleges &amp; universities</span>
+      <a class="sources-link" href="/tennessee-bid-websites/">See all 15 sites &rarr;</a>
     </div>
   </div>
 
